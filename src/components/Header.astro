@@ -57,7 +57,11 @@ const isActive = (href) => {
         ))}
       </nav>
       <div class="menu-foot">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        {site.emailVerified ? (
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        ) : (
+          <span>Independent studio</span>
+        )}
         <span>Remote — working worldwide</span>
       </div>
     </div>

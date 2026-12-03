@@ -5,12 +5,15 @@ export const site = {
   name: 'Harborly',
   tagline: 'Digital products, built to endure.',
   description:
-    'Harborly is an independent digital studio that designs and builds websites, storefronts and web applications for ambitious businesses worldwide.',
+    'Harborly is an independent digital development studio that designs and builds websites, storefronts and web applications for ambitious businesses worldwide.',
+  // Single source of truth for the studio inbox.
+  // Keep `emailVerified` false until this address is live. While false, the UI
+  // presents it as a demo address and direct email links are hidden.
   email: 'hello@harborly.studio',
-  // Update to the final production URL after the first Vercel deployment.
+  emailVerified: false,
+  // Canonical production URL used for SEO, structured data and the sitemap.
   url: 'https://harborly-website.vercel.app',
   locale: 'en',
-  founded: 2024,
 };
 
 export const nav = [
@@ -53,12 +56,12 @@ export const services = [
     title: 'Website Development',
     tagline: 'Fast, accessible, standards-first builds.',
     summary:
-      'Clean front-end engineering that loads quickly, ranks well and is genuinely easy to maintain after launch.',
+      'Clean front-end engineering with performance and accessibility built in — and code that stays easy to maintain after launch.',
     body: [
-      'We build with semantic HTML, modern CSS and lightweight JavaScript — no bloated frameworks for the sake of it. The result is a site that feels instant and behaves predictably.',
-      'Accessibility and performance are treated as features from the first commit, not as a final checklist. You get code that a future developer will thank you for.',
+      'We build with semantic HTML, modern CSS and lightweight JavaScript — no bloated frameworks for the sake of it. The aim is a site that feels instant and behaves predictably.',
+      'Accessibility and performance are treated as features from the first commit, not as a final checklist. The code is structured so a future developer can pick it up without a rewrite.',
     ],
-    deliverables: ['Front-end build', 'Component system', 'CMS integration', 'Analytics & SEO setup'],
+    deliverables: ['Front-end build', 'Component system', 'Content structure', 'Launch & handover'],
     goodFor: 'Marketing sites, content platforms, studios',
     icon: 'code',
   },
@@ -66,14 +69,14 @@ export const services = [
     slug: 'ecommerce-development',
     index: '03',
     title: 'E-commerce Development',
-    tagline: 'Storefronts made to sell, simply.',
+    tagline: 'Storefronts built for clarity and trust.',
     summary:
       'Online stores that feel effortless to browse and easy to trust — from product page to checkout.',
     body: [
-      'Good commerce design removes friction. We design the journey from discovery to purchase so customers always know where they are and what happens next.',
-      'We build storefronts that are quick, mobile-first and honest about stock, shipping and price — the details that quietly decide whether a sale happens.',
+      'Good commerce design removes friction. We design the journey from discovery to purchase so customers can see where they are and what happens next.',
+      'We build storefronts that are quick, mobile-first and honest about stock, shipping and price — the details that quietly shape a buying decision.',
     ],
-    deliverables: ['Storefront UX', 'Product & checkout flows', 'Payments setup', 'Merchandising & CMS'],
+    deliverables: ['Storefront design', 'Product & checkout flows', 'Store setup', 'Launch & handover'],
     goodFor: 'Retail brands, makers, direct-to-consumer',
     icon: 'cart',
   },
@@ -83,13 +86,13 @@ export const services = [
     title: 'Custom Web Applications',
     tagline: 'Software with a clear point of view.',
     summary:
-      'Purpose-built interfaces for tools, portals and dashboards — designed around the work your team actually does.',
+      'Purpose-built interfaces for tools, portals and dashboards — designed around the work your business actually does.',
     body: [
       'When an off-the-shelf product does not fit, we design and build the application you need. We start with the core jobs to be done and design outward.',
-      'The outcome is software that feels calm under pressure: fast to use, clear about state, and shaped around real workflows rather than a feature list.',
+      'The aim is software that feels calm under pressure: fast to use, clear about state, and shaped around real workflows rather than a feature list.',
     ],
-    deliverables: ['Product design', 'Front-end application', 'API integration', 'Dashboards & reporting'],
-    goodFor: 'Internal tools, SaaS, client portals',
+    deliverables: ['Product design', 'Front-end application', 'Workflow design', 'Dashboards & reporting'],
+    goodFor: 'Internal tools, SaaS, customer portals',
     icon: 'app',
   },
   {
@@ -103,7 +106,7 @@ export const services = [
       'We audit what you have — what earns its place and what is holding you back — then rebuild with intent rather than fashion.',
       'Content is restructured, the design is modernised and the migration is handled carefully, so you gain momentum without losing what already works.',
     ],
-    deliverables: ['Audit & content plan', 'New visual direction', 'Rebuild & migration', 'SEO continuity'],
+    deliverables: ['Audit & content plan', 'New visual direction', 'Rebuild & migration', 'Redirect planning'],
     goodFor: 'Outdated sites, rebrands, growth stages',
     icon: 'refresh',
   },
@@ -113,12 +116,12 @@ export const services = [
     title: 'Website Maintenance',
     tagline: 'Ongoing care so the work keeps its edge.',
     summary:
-      'Updates, monitoring and steady improvements that keep your site secure, current and quietly getting better.',
+      'Updates, checks and steady improvements that keep your site current, cared for and quietly getting better.',
     body: [
       'A website is a living product. We keep dependencies current, watch performance and security, and fix small problems before they become expensive ones.',
       'Where there is room to improve, we propose it plainly — so the site keeps pace with your business instead of falling behind it.',
     ],
-    deliverables: ['Updates & security', 'Performance monitoring', 'Content support', 'Continuous improvements'],
+    deliverables: ['Updates & security', 'Performance checks', 'Content updates', 'Improvement planning'],
     goodFor: 'Any site that matters to the business',
     icon: 'shield',
   },
@@ -129,7 +132,8 @@ export const projects = [
     name: 'Aperture',
     category: 'E-commerce',
     year: '2026',
-    summary: 'A fashion storefront built for calm browsing and confident checkout.',
+    label: 'Concept project',
+    summary: 'A concept fashion storefront built for calm browsing and confident checkout.',
     image: '/images/work-aperture.svg',
     alt: 'Abstract composition of concentric arches in terracotta and sand',
     wide: true,
@@ -138,7 +142,8 @@ export const projects = [
     name: 'Northline',
     category: 'SaaS',
     year: '2025',
-    summary: 'A product marketing site that explains a complex platform in one scroll.',
+    label: 'Concept project',
+    summary: 'A concept product site that explains a complex analytics platform in one scroll.',
     image: '/images/work-northline.svg',
     alt: 'Abstract diagonal grid with a rising line in ink and sage',
   },
@@ -146,7 +151,8 @@ export const projects = [
     name: 'Sable & Co.',
     category: 'Brand & web',
     year: '2025',
-    summary: 'An editorial identity and website for a design-led studio.',
+    label: 'Concept project',
+    summary: 'A concept editorial identity and website for a design-led studio.',
     image: '/images/work-sable.svg',
     alt: 'Typographic composition of interlocking letterforms in ink and bone',
   },
@@ -154,7 +160,8 @@ export const projects = [
     name: 'Meridian',
     category: 'Web application',
     year: '2026',
-    summary: 'A dashboard that turns dense data into clear decisions.',
+    label: 'Concept project',
+    summary: 'A concept dashboard that turns dense data into clear decisions.',
     image: '/images/work-meridian.svg',
     alt: 'Abstract dashboard tiles and a flowing wave in deep teal',
     wide: true,
@@ -163,20 +170,20 @@ export const projects = [
 
 export const why = [
   {
-    title: 'Senior work, start to finish',
-    body: 'The people who design your project are the people who build it. No handoffs, no dilution — just accountable craft.',
+    title: 'Start to finish',
+    body: 'The person who designs your project is the person who builds it. No handoffs, no dilution — just accountable craft.',
   },
   {
-    title: 'Direct collaboration',
-    body: 'You talk to makers, not account managers. Decisions are quick, feedback is honest and nothing gets lost in translation.',
+    title: 'Collaboration without layers',
+    body: 'You talk to the person doing the work, not an intermediary. Decisions are quick, feedback is honest and nothing gets lost in translation.',
   },
   {
     title: 'Performance as a feature',
-    body: 'Speed, accessibility and resilience are designed in from the beginning, so the site performs as well as it looks.',
+    body: 'Speed, accessibility and resilience are considered from the beginning, so the site is built to perform as well as it looks.',
   },
   {
-    title: 'You own what we build',
-    body: 'Clean, documented code and no lock-in. When we hand over, you are genuinely in control of your own product.',
+    title: 'You own the work',
+    body: 'Clean, documented code and no lock-in. When the project is handed over, you are in control of your own product.',
   },
 ];
 
@@ -198,8 +205,8 @@ export const process = [
   },
   {
     step: '04',
-    title: 'Launch & support',
-    body: 'We ship carefully, check everything in the wild, and stay on hand for refinements and ongoing care once you are live.',
+    title: 'Launch & handover',
+    body: 'We ship carefully, check everything in the live environment, and hand over clean code and documentation. Ongoing care can be arranged separately.',
   },
 ];
 
@@ -225,8 +232,8 @@ export const values = [
 export const studioFacts = [
   { label: 'Studio', value: 'Independent & remote-first' },
   { label: 'Focus', value: 'Design & web engineering' },
-  { label: 'Clients', value: 'Working with teams worldwide' },
-  { label: 'Engagements', value: 'Project-based & retained' },
+  { label: 'Availability', value: 'Remote collaborations worldwide' },
+  { label: 'Engagements', value: 'Project-based & transparent' },
 ];
 
 export const faqs = [
@@ -235,8 +242,8 @@ export const faqs = [
     a: 'With a short conversation about your goals, timeline and budget. From there we scope the work clearly and propose a plan before anything begins.',
   },
   {
-    q: 'Do you work with clients in other countries?',
-    a: 'Yes. Harborly works remotely with businesses and founders worldwide, and we keep communication simple across time zones.',
+    q: 'Can you work with businesses in other countries?',
+    a: 'Yes. Harborly is set up to collaborate remotely with businesses and founders worldwide, with clear communication across time zones.',
   },
   {
     q: 'What do you need from me to get started?',
@@ -245,5 +252,13 @@ export const faqs = [
   {
     q: 'Can you work with an existing website?',
     a: 'Often, yes. We can improve, extend or rebuild what you already have — whichever gives you the best outcome for the effort.',
+  },
+  {
+    q: 'Are the projects in the portfolio client work?',
+    a: 'No. They are self-initiated concept projects, created to demonstrate the design and development approach. They are clearly labelled as concept work.',
+  },
+  {
+    q: 'Is ongoing support included?',
+    a: 'Not automatically. Maintenance and ongoing care are available as a separate arrangement, scoped around what the site actually needs.',
   },
 ];

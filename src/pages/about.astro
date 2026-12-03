@@ -2,18 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Icon from '../components/Icon.astro';
-import { site, studioFacts, values, why } from '../data/site.js';
+import { studioFacts, values, why } from '../data/site.js';
 ---
 <BaseLayout
   title="About"
-  description="Harborly is an independent digital studio building clear, useful and enduring websites, storefronts and web applications for ambitious businesses."
+  description="Harborly is an independent digital development studio building clear, useful and enduring websites, storefronts and web applications for ambitious businesses."
 >
   <section class="page-hero">
     <div class="container">
       <div class="breadcrumbs" data-reveal><a href="/">Home</a> / About</div>
       <span class="eyebrow" data-reveal>About Harborly</span>
       <h1 data-reveal style="--d: 60ms">
-        A small studio with a <span class="serif">long view.</span>
+        An independent studio with a <span class="serif">long view.</span>
       </h1>
       <p class="lede" data-reveal style="--d: 120ms">
         Harborly exists to make digital work that is clear, useful and built to last — for
@@ -60,9 +60,9 @@ import { site, studioFacts, values, why } from '../data/site.js';
               opposite — work that is considered on the surface and solid underneath.
             </p>
             <p class="muted">
-              We are a compact, senior studio. The person who plans your project is the
+              Harborly is an independent studio. The person who plans your project is the
               person who designs it and the person who builds it. That continuity is rare,
-              and it is the reason our work holds together.
+              and it is the reason the work holds together.
             </p>
             <p class="muted">
               We care about the details most people never notice until they are missing: how
@@ -92,8 +92,8 @@ import { site, studioFacts, values, why } from '../data/site.js';
             <h3 class="h3">Mission</h3>
             <p>
               To give ambitious businesses a digital presence that earns trust — clear in
-              what it says, strong in how it works, and built to serve them for years rather
-              than months.
+              what it says, strong in how it works, and built to serve them for the long
+              term.
             </p>
           </div>
           <div>
@@ -113,7 +113,7 @@ import { site, studioFacts, values, why } from '../data/site.js';
       <SectionHead
         eyebrow="What we value"
         title={'Principles, not <span class="serif">posters.</span>'}
-        text="Four things we keep coming back to — in the work, and in how we work with the people who commission it."
+        text="Four things we keep coming back to — in the work, and in how we work with the businesses that commission it."
       />
 
       <div class="values-grid">
@@ -137,8 +137,8 @@ import { site, studioFacts, values, why } from '../data/site.js';
             What you can <span class="serif">expect.</span>
           </h2>
           <p class="muted" data-reveal style="--d: 120ms; margin-top: 1.25rem; max-width: 34ch;">
-            No account managers, no vague timelines, no surprises at handover. Just direct,
-            accountable work from people who care about the outcome.
+            No intermediaries, no vague timelines, no surprises at handover. Just direct,
+            accountable work from someone who cares about the outcome.
           </p>
         </div>
 
@@ -172,7 +172,7 @@ import { site, studioFacts, values, why } from '../data/site.js';
             Start a project
             <Icon name="arrow" size={16} />
           </a>
-          <a class="btn btn--ghost" href={`mailto:${site.email}`}>Email the studio</a>
+          <a class="btn btn--ghost" href="/services/">Explore services</a>
         </div>
       </div>
     </div>

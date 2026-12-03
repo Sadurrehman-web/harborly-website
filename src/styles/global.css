@@ -1832,3 +1832,74 @@ body.menu-open .burger span::after { background: var(--paper); }
 @media (max-width: 720px) {
   .service-meta { grid-template-columns: 1fr; }
 }
+
+/* ---------- concept work labels ---------- */
+.work-flag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.66rem;
+  border-radius: 999px;
+  background: rgba(11, 26, 30, 0.82);
+  border: 1px solid rgba(244, 239, 228, 0.24);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.work-flag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.work-note {
+  margin-top: 1.5rem;
+  color: var(--muted-2);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* ---------- services scope note ---------- */
+.scope-note {
+  margin-top: 1.35rem;
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ---------- contact demo inbox ---------- */
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.contact-email-row .contact-email { margin-top: 0; }
+
+.demo-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

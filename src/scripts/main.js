@@ -1,5 +1,5 @@
 /*
- * Harborly — client interactions
+ * Harborly — browser interactions
  * Kept deliberately small: header state, mobile menu, reveals, contact form.
  */
 (() => {
@@ -128,6 +128,7 @@
   if (!form) return;
 
   const email = form.getAttribute('data-email') || '';
+  const emailVerified = form.getAttribute('data-email-verified') === 'true';
   const status = doc.getElementById('form-status');
   const fields = Array.from(form.querySelectorAll('input, select, textarea'));
   let attempted = false;
@@ -219,7 +220,9 @@
 
     setStatus(
       'ok',
-      `Opening your email app with the message ready to send. If nothing happens, email us directly at ${email}.`
+      emailVerified
+        ? `Opening your email app with the message ready to send. If nothing happens, email us directly at ${email}.`
+        : 'Opening your email app with the message ready to send. This demo form does not store or submit anything.'
     );
     window.location.href = href;
   });

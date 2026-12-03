@@ -1,6 +1,6 @@
 # Harborly
 
-The website for **Harborly**, an independent digital studio. A fast, accessible, fully static marketing site built with Astro.
+The website for **Harborly**, an independent digital development studio. A fast, accessible, fully static marketing site built with Astro.
 
 **Live:** https://harborly-website.vercel.app
 
@@ -8,10 +8,10 @@ The website for **Harborly**, an independent digital studio. A fast, accessible,
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Positioning, capabilities, selected work, process, contact CTA |
+| `/` | Positioning, capabilities, concept work, process, contact CTA |
 | `/about/` | Story, mission and vision, values, what to expect |
-| `/services/` | Six services in detail, deliverables, process |
-| `/contact/` | Validated enquiry form, direct email, FAQs |
+| `/services/` | Six services in detail, typical scope, process |
+| `/contact/` | Validated enquiry form, configurable demo inbox, FAQs |
 | `/404.html` | Custom not-found page |
 
 ## Stack
@@ -52,14 +52,18 @@ tools/             optional Python generators for the SVG/PNG artwork
 
 ## Contact form
 
-The form validates **name, email, subject and message**, then opens the visitor's email client with a pre-filled message addressed to the studio. It does **not** post to a server, so it never shows a fake success state. Inline errors, focus management and an `aria-live` status are included.
+The form validates **name, email, subject and message**, then opens the visitor's email client with a pre-filled message addressed to `site.email`. It does **not** post to a server, store messages, or show a fake success state. Inline errors, focus management and an `aria-live` status are included.
 
-Before launch, replace `hello@harborly.studio` in `src/data/site.js` with a real inbox.
+`site.emailVerified` controls how the address is presented:
+
+- While `false` (the current setting), the contact page labels the address as a **demo address**, and the footer, mobile menu and structured data omit it.
+- Set `site.email` to a verified inbox and `emailVerified: true` in `src/data/site.js` when it is live. That is the only place to change it.
 
 ## Content notes
 
-- Aperture, Northline, Sable & Co. and Meridian are **concept / studio projects**, shown to illustrate the design approach. No client names, testimonials, reviews or performance statistics are claimed.
-- The site presents itself as a studio; no personal name is used anywhere.
+- Aperture, Northline, Sable & Co. and Meridian are **self-initiated concept projects**, shown to illustrate the design and development approach. Every card is labelled **Concept project**, and the work section states they are not client commissions.
+- No client names, testimonials, reviews, team size, seniority, founding date or performance statistics are claimed.
+- The site presents an independent digital development studio; no personal name is used anywhere.
 
 ## Deployment
 

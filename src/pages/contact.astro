@@ -5,7 +5,7 @@ import { site, faqs } from '../data/site.js';
 ---
 <BaseLayout
   title="Contact"
-  description="Start a project with Harborly. Tell us about your website, storefront or web application and we will reply with a clear next step."
+  description="Contact Harborly about a website, storefront or web application. The form opens your email app with a pre-filled message — nothing is stored or submitted to a server."
 >
   <section class="page-hero">
     <div class="container">
@@ -15,8 +15,8 @@ import { site, faqs } from '../data/site.js';
         Let's build something <span class="serif">worth keeping.</span>
       </h1>
       <p class="lede" data-reveal style="--d: 120ms">
-        Tell us about the project, the timeline and what a good outcome looks like. We will
-        reply with a clear next step.
+        Tell us about the project, the timeline and what a good outcome looks like. The form
+        opens your email app with the message ready to send.
       </p>
     </div>
   </section>
@@ -32,6 +32,7 @@ import { site, faqs } from '../data/site.js';
           enctype="text/plain"
           data-form
           data-email={site.email}
+          data-email-verified={String(site.emailVerified)}
           novalidate
         >
           <div class="field">
@@ -99,8 +100,18 @@ import { site, faqs } from '../data/site.js';
 
           <p class="form-note">
             This form opens your email app with the message ready to send — it does not submit
-            to a server. Prefer to write directly?
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            to a server, store messages, or claim a message was sent.
+            {site.emailVerified ? (
+              <span>
+                {' '}Prefer to write directly?{' '}
+                <a href={`mailto:${site.email}`}>{site.email}</a>.
+              </span>
+            ) : (
+              <span>
+                {' '}The studio inbox above is a configurable demo address and is not monitored
+                yet.
+              </span>
+            )}
           </p>
 
           <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
@@ -109,10 +120,18 @@ import { site, faqs } from '../data/site.js';
         <aside class="contact-aside">
           <div class="contact-card" data-reveal>
             <span class="eyebrow">Email</span>
-            <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+            <div class="contact-email-row">
+              {site.emailVerified ? (
+                <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+              ) : (
+                <span class="contact-email">{site.email}</span>
+              )}
+              {!site.emailVerified && <span class="demo-tag">Demo address</span>}
+            </div>
             <p class="muted" style="margin-top: 0.75rem; font-size: 0.92rem;">
-              The most direct way to reach the studio. Tell us a little about the project and
-              we will reply with a clear next step.
+              {site.emailVerified
+                ? 'The most direct way to reach the studio. Tell us a little about the project and we will reply with a clear next step.'
+                : 'This inbox is not monitored yet. The form opens your email app with a message ready to send; nothing is stored or submitted by this website.'}
             </p>
           </div>
 
@@ -123,13 +142,18 @@ import { site, faqs } from '../data/site.js';
               <li>We reply with questions or a short plan.</li>
               <li>We agree scope, timeline and start.</li>
             </ol>
+            {!site.emailVerified && (
+              <p class="muted" style="margin-top: 1rem; font-size: 0.82rem;">
+                Demo flow — no message is sent or stored by this website.
+              </p>
+            )}
           </div>
 
           <div class="contact-card" data-reveal style="--d: 160ms">
             <span class="eyebrow">Working worldwide</span>
             <p class="muted" style="margin-top: 0.6rem; font-size: 0.92rem;">
-              Harborly is remote-first and works across time zones. Communication stays clear,
-              direct and documented.
+              Harborly works remotely and can collaborate across time zones. Communication
+              stays clear and direct.
             </p>
           </div>
         </aside>
@@ -143,7 +167,7 @@ import { site, faqs } from '../data/site.js';
         <div>
           <span class="eyebrow" data-reveal>Before you write</span>
           <h2 class="statement" data-reveal style="--d: 60ms">
-            A few things people usually ask.
+            A few things worth knowing.
           </h2>
         </div>
         <div class="faq" data-reveal style="--d: 120ms">
