@@ -7,9 +7,11 @@ export const site = {
   description:
     'Harborly is an independent digital development studio that designs and builds websites, storefronts and web applications for ambitious businesses worldwide.',
   // Single source of truth for the studio inbox.
-  // Keep `emailVerified` false until this address is live. While false, the UI
-  // presents it as a demo address and direct email links are hidden.
-  email: 'hello@harborly.studio',
+  // Leave `email` empty until a real inbox exists, and only set
+  // `emailVerified: true` once it has been configured and tested.
+  // While empty or unverified, the site shows no address and the contact
+  // form simply opens the visitor's email app.
+  email: '',
   emailVerified: false,
   // Canonical production URL used for SEO, structured data and the sitemap.
   url: 'https://harborly-website.vercel.app',
@@ -170,11 +172,11 @@ export const projects = [
 
 export const why = [
   {
-    title: 'Start to finish',
-    body: 'The person who designs your project is the person who builds it. No handoffs, no dilution — just accountable craft.',
+    title: 'Personal attention, start to finish',
+    body: 'The person who designs your project is the person who builds it. No layers, no dilution — just accountable craft.',
   },
   {
-    title: 'Collaboration without layers',
+    title: 'Direct collaboration',
     body: 'You talk to the person doing the work, not an intermediary. Decisions are quick, feedback is honest and nothing gets lost in translation.',
   },
   {

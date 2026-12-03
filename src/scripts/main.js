@@ -128,7 +128,7 @@
   if (!form) return;
 
   const email = form.getAttribute('data-email') || '';
-  const emailVerified = form.getAttribute('data-email-verified') === 'true';
+  const emailVerified = Boolean(email) && form.getAttribute('data-email-verified') === 'true';
   const status = doc.getElementById('form-status');
   const fields = Array.from(form.querySelectorAll('input, select, textarea'));
   let attempted = false;

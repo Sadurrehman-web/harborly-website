@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
       <div class="foot-col">
         <h2>Contact</h2>
         <ul>
-          {site.emailVerified && (
+          {site.email && site.emailVerified && (
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           )}
           <li><a href="/contact/">Start a project</a></li>

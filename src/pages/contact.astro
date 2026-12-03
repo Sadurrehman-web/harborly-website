@@ -27,7 +27,7 @@ import { site, faqs } from '../data/site.js';
         <form
           class="form"
           id="contact-form"
-          action={`mailto:${site.email}`}
+          action={site.email ? `mailto:${site.email}` : 'mailto:'}
           method="post"
           enctype="text/plain"
           data-form
@@ -101,15 +101,15 @@ import { site, faqs } from '../data/site.js';
           <p class="form-note">
             This form opens your email app with the message ready to send — it does not submit
             to a server, store messages, or claim a message was sent.
-            {site.emailVerified ? (
+            {site.email && site.emailVerified ? (
               <span>
                 {' '}Prefer to write directly?{' '}
                 <a href={`mailto:${site.email}`}>{site.email}</a>.
               </span>
             ) : (
               <span>
-                {' '}The studio inbox above is a configurable demo address and is not monitored
-                yet.
+                {' '}The studio inbox is not configured yet, so the message opens in your email
+                app without a recipient.
               </span>
             )}
           </p>
@@ -120,19 +120,16 @@ import { site, faqs } from '../data/site.js';
         <aside class="contact-aside">
           <div class="contact-card" data-reveal>
             <span class="eyebrow">Email</span>
-            <div class="contact-email-row">
-              {site.emailVerified ? (
+            {site.email && site.emailVerified ? (
+              <div class="contact-email-row">
                 <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
-              ) : (
-                <span class="contact-email">{site.email}</span>
-              )}
-              {!site.emailVerified && <span class="demo-tag">Demo address</span>}
-            </div>
-            <p class="muted" style="margin-top: 0.75rem; font-size: 0.92rem;">
-              {site.emailVerified
-                ? 'The most direct way to reach the studio. Tell us a little about the project and we will reply with a clear next step.'
-                : 'This inbox is not monitored yet. The form opens your email app with a message ready to send; nothing is stored or submitted by this website.'}
-            </p>
+              </div>
+            ) : (
+              <p class="muted" style="margin-top: 0.6rem; font-size: 0.92rem;">
+                No studio inbox is configured yet. The form opposite opens your email app with
+                the message ready to send; nothing is stored or submitted by this website.
+              </p>
+            )}
           </div>
 
           <div class="contact-card" data-reveal style="--d: 80ms">

@@ -52,12 +52,12 @@ tools/             optional Python generators for the SVG/PNG artwork
 
 ## Contact form
 
-The form validates **name, email, subject and message**, then opens the visitor's email client with a pre-filled message addressed to `site.email`. It does **not** post to a server, store messages, or show a fake success state. Inline errors, focus management and an `aria-live` status are included.
+The form validates **name, email, subject and message**, then opens the visitor's email client with a pre-filled message. It does **not** post to a server, store messages, or show a fake success state. Inline errors, focus management and an `aria-live` status are included.
 
-`site.emailVerified` controls how the address is presented:
+`site.email` is empty by default and no address is shown anywhere until a real inbox exists.
 
-- While `false` (the current setting), the contact page labels the address as a **demo address**, and the footer, mobile menu and structured data omit it.
-- Set `site.email` to a verified inbox and `emailVerified: true` in `src/data/site.js` when it is live. That is the only place to change it.
+- While `email: ''` and `emailVerified: false` (the current setting), the site displays no address; the form simply opens the visitor's email app.
+- Set `site.email` to an inbox that has been **configured and tested**, and `emailVerified: true`, in `src/data/site.js`. That is the only place to change it — the contact page, footer, mobile menu and structured data update automatically.
 
 ## Content notes
 
