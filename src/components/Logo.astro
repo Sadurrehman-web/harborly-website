@@ -1,0 +1,10 @@
+---
+// Harborly mark + wordmark. Wrap in an <a class="brand"> where needed.
+const { markClass = 'mark' } = Astro.props;
+---
+<svg class={markClass} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.7" />
+  <path d="M5.5 20.2h21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="16" cy="11.6" r="3" fill="currentColor" />
+</svg>
+<span class="wordmark">Harborly</span>

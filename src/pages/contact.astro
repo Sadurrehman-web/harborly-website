@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site, faqs } from '../data/site.js';
+---
+<BaseLayout
+  title="Contact"
+  description="Start a project with Harborly. Tell us about your website, storefront or web application and we will reply with a clear next step."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs" data-reveal><a href="/">Home</a> / Contact</div>
+      <span class="eyebrow" data-reveal>Contact</span>
+      <h1 data-reveal style="--d: 60ms">
+        Let's build something <span class="serif">worth keeping.</span>
+      </h1>
+      <p class="lede" data-reveal style="--d: 120ms">
+        Tell us about the project, the timeline and what a good outcome looks like. We will
+        reply with a clear next step.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="contact-grid">
+        <form
+          class="form"
+          id="contact-form"
+          action={`mailto:${site.email}`}
+          method="post"
+          enctype="text/plain"
+          data-form
+          data-email={site.email}
+          novalidate
+        >
+          <div class="field">
+            <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Your name"
+              required
+              minlength="2"
+              aria-describedby="name-err"
+            />
+            <span class="err" id="name-err"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="you@company.com"
+              required
+              aria-describedby="email-err"
+            />
+            <span class="err" id="email-err"></span>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+            <select id="subject" name="subject" required aria-describedby="subject-err">
+              <option value="">Choose a topic…</option>
+              <option value="New website">New website</option>
+              <option value="Website redesign">Website redesign</option>
+              <option value="E-commerce">E-commerce</option>
+              <option value="Custom web application">Custom web application</option>
+              <option value="Maintenance & support">Maintenance &amp; support</option>
+              <option value="Something else">Something else</option>
+            </select>
+            <span class="err" id="subject-err"></span>
+          </div>
+
+          <div class="field">
+            <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="A little about the project, the timeline, and what success looks like…"
+              required
+              minlength="20"
+              aria-describedby="message-err"
+            ></textarea>
+            <span class="err" id="message-err"></span>
+          </div>
+
+          <button class="btn" type="submit">
+            Send message
+            <Icon name="arrow" size={16} />
+          </button>
+
+          <p class="form-note">
+            This form opens your email app with the message ready to send — it does not submit
+            to a server. Prefer to write directly?
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <aside class="contact-aside">
+          <div class="contact-card" data-reveal>
+            <span class="eyebrow">Email</span>
+            <a class="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
+            <p class="muted" style="margin-top: 0.75rem; font-size: 0.92rem;">
+              The most direct way to reach the studio. Tell us a little about the project and
+              we will reply with a clear next step.
+            </p>
+          </div>
+
+          <div class="contact-card" data-reveal style="--d: 80ms">
+            <span class="eyebrow">What happens next</span>
+            <ol class="steps-mini">
+              <li>You send a note with the essentials.</li>
+              <li>We reply with questions or a short plan.</li>
+              <li>We agree scope, timeline and start.</li>
+            </ol>
+          </div>
+
+          <div class="contact-card" data-reveal style="--d: 160ms">
+            <span class="eyebrow">Working worldwide</span>
+            <p class="muted" style="margin-top: 0.6rem; font-size: 0.92rem;">
+              Harborly is remote-first and works across time zones. Communication stays clear,
+              direct and documented.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container">
+      <div class="intro-grid">
+        <div>
+          <span class="eyebrow" data-reveal>Before you write</span>
+          <h2 class="statement" data-reveal style="--d: 60ms">
+            A few things people usually ask.
+          </h2>
+        </div>
+        <div class="faq" data-reveal style="--d: 120ms">
+          {faqs.map((faq) => (
+            <details>
+              <summary>
+                {faq.q}
+                <span class="plus" aria-hidden="true"></span>
+              </summary>
+              <div class="answer">{faq.a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

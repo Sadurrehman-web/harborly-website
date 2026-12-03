@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import { nav, services, site } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-foot">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="brand" aria-label="Harborly — home">
+          <Logo />
+        </a>
+        <p>
+          An independent digital studio designing and building websites, storefronts
+          and web applications for ambitious businesses.
+        </p>
+      </div>
+
+      <div class="foot-col">
+        <h2>Pages</h2>
+        <ul>
+          {nav.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h2>Services</h2>
+        <ul>
+          {services.map((s) => (
+            <li><a href={`/services/#${s.slug}`}>{s.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href="/contact/">Start a project</a></li>
+          <li class="foot-note">Remote — worldwide</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span>Independent studio <span class="dot">●</span> Built in-house</span>
+    </div>
+  </div>
+</footer>

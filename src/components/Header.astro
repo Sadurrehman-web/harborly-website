@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site.js';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href) => {
+  const h = href.replace(/\/+$/, '') || '/';
+  return h === '/' ? path === '/' : path === h || path.startsWith(h + '/');
+};
+---
+<header class="site-head" id="site-head">
+  <div class="container">
+    <nav class="nav" aria-label="Primary">
+      <a href="/" class="brand" aria-label="Harborly — home">
+        <Logo />
+      </a>
+
+      <ul class="nav-links">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="nav-cta">
+        <a class="btn" href="/contact/">
+          Start a project
+          <Icon name="arrow" size={16} />
+        </a>
+        <button
+          class="burger"
+          id="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="menu"
+          data-menu-toggle
+        >
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="menu" id="menu" aria-hidden="true" inert data-menu>
+    <div class="container">
+      <nav class="menu-links" aria-label="Mobile">
+        {nav.map((item, i) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+            <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <div class="menu-foot">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span>Remote — working worldwide</span>
+      </div>
+    </div>
+  </div>
+</header>

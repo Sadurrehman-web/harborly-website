@@ -1,0 +1,22 @@
+---
+const { project } = Astro.props;
+---
+<article class={`work-card${project.wide ? ' work-card--wide' : ''}`} data-reveal>
+  <div class="work-media">
+    <img
+      src={project.image}
+      alt={project.alt}
+      width="1200"
+      height="750"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="work-body">
+    <div>
+      <h3>{project.name}</h3>
+      <p>{project.summary}</p>
+    </div>
+    <div class="work-meta">{project.category}<br />{project.year}</div>
+  </div>
+</article>

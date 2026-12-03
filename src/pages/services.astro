@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, services, process } from '../data/site.js';
+---
+<BaseLayout
+  title="Services"
+  description="Website design, development, e-commerce, custom web applications, redesign and maintenance — delivered end to end by Harborly."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs" data-reveal><a href="/">Home</a> / Services</div>
+      <span class="eyebrow" data-reveal>Services</span>
+      <h1 data-reveal style="--d: 60ms">
+        Capabilities, <span class="serif">end to end.</span>
+      </h1>
+      <p class="lede" data-reveal style="--d: 120ms">
+        Design, engineering and care for the whole life of a digital product. Start with one
+        service or bring us in for the full journey.
+      </p>
+
+      <div class="services-index" data-reveal style="--d: 180ms">
+        {services.map((s) => (
+          <a href={`#${s.slug}`}>{s.title}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      {services.map((s) => (
+        <article class="service" id={s.slug} data-reveal>
+          <div class="service-head">
+            <span class="svc-icon"><Icon name={s.icon} size={26} /></span>
+            <div>
+              <span class="num">Service {s.index}</span>
+              <h2>{s.title}</h2>
+            </div>
+          </div>
+
+          <div class="service-body">
+            <p class="service-tagline">{s.tagline}</p>
+            {s.body.map((paragraph) => <p>{paragraph}</p>)}
+
+            <div class="service-meta">
+              <div>
+                <h3>What you get</h3>
+                <ul class="deliverables">
+                  {s.deliverables.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+              <div>
+                <h3>Good for</h3>
+                <p>{s.goodFor}</p>
+              </div>
+            </div>
+
+            <a class="link" href="/contact/">
+              Discuss this service
+              <Icon name="arrow" size={16} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container">
+      <SectionHead
+        eyebrow="How we work"
+        title={'A clear process, <span class="serif">without the theatre.</span>'}
+        text="Four stages, each with a clear outcome — so you always know where the project is and what happens next."
+      />
+
+      <div class="process-grid">
+        {process.map((step, i) => (
+          <div class="step" data-reveal style={`--d: ${i * 70}ms`}>
+            <span class="num">{step.step}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta section">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2 data-reveal>Not sure where to start?</h2>
+          <p data-reveal style="--d: 80ms">
+            Tell us what you are trying to achieve. We will help you work out the right scope
+            — even if that means starting smaller than you expected.
+          </p>
+        </div>
+        <div class="cta-actions" data-reveal style="--d: 140ms">
+          <a class="btn btn--light" href="/contact/">
+            Start a conversation
+            <Icon name="arrow" size={16} />
+          </a>
+          <a class="btn btn--ghost" href={`mailto:${site.email}`}>Email the studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

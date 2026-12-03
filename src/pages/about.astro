@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, studioFacts, values, why } from '../data/site.js';
+---
+<BaseLayout
+  title="About"
+  description="Harborly is an independent digital studio building clear, useful and enduring websites, storefronts and web applications for ambitious businesses."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs" data-reveal><a href="/">Home</a> / About</div>
+      <span class="eyebrow" data-reveal>About Harborly</span>
+      <h1 data-reveal style="--d: 60ms">
+        A small studio with a <span class="serif">long view.</span>
+      </h1>
+      <p class="lede" data-reveal style="--d: 120ms">
+        Harborly exists to make digital work that is clear, useful and built to last — for
+        businesses that would rather be understood than merely seen.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <dl class="facts" data-reveal>
+        {studioFacts.map((fact) => (
+          <div class="fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="split-media" data-reveal>
+          <img
+            src="/images/about-harbor.svg"
+            alt="Abstract harbor plan with concentric rings, a compass rose and a beacon"
+            width="1000"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div data-reveal style="--d: 100ms">
+          <span class="eyebrow">Our story</span>
+          <h2 class="h2" style="margin-top: 1rem;">
+            Built on the belief that good work <span class="serif">should last.</span>
+          </h2>
+          <div class="flow" style="margin-top: 1.5rem;">
+            <p class="muted">
+              Harborly began with a simple frustration: too much of the web is built to
+              impress for a moment and then quietly fall apart. We wanted to make the
+              opposite — work that is considered on the surface and solid underneath.
+            </p>
+            <p class="muted">
+              We are a compact, senior studio. The person who plans your project is the
+              person who designs it and the person who builds it. That continuity is rare,
+              and it is the reason our work holds together.
+            </p>
+            <p class="muted">
+              We care about the details most people never notice until they are missing: how
+              a page loads, how a form behaves, how it feels to use on a phone with a slow
+              connection.
+            </p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn--ghost" href="/services/">See what we do</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper2">
+    <div class="container">
+      <div class="intro-grid">
+        <div>
+          <span class="eyebrow" data-reveal>Mission &amp; vision</span>
+          <h2 class="statement" data-reveal style="--d: 60ms">
+            Clear work, made to earn trust and keep it.
+          </h2>
+        </div>
+        <div class="intro-cols" data-reveal style="--d: 120ms">
+          <div>
+            <h3 class="h3">Mission</h3>
+            <p>
+              To give ambitious businesses a digital presence that earns trust — clear in
+              what it says, strong in how it works, and built to serve them for years rather
+              than months.
+            </p>
+          </div>
+          <div>
+            <h3 class="h3">Vision</h3>
+            <p>
+              A web where quality is the default: fast, accessible, honest and human. We are
+              building toward it one considered project at a time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container">
+      <SectionHead
+        eyebrow="What we value"
+        title={'Principles, not <span class="serif">posters.</span>'}
+        text="Four things we keep coming back to — in the work, and in how we work with the people who commission it."
+      />
+
+      <div class="values-grid">
+        {values.map((value, i) => (
+          <div class="value" data-reveal style={`--d: ${i * 60}ms`}>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{value.title}</h3>
+            <p>{value.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-sticky">
+          <span class="eyebrow" data-reveal>Why work with us</span>
+          <h2 class="h2" data-reveal style="--d: 60ms">
+            What you can <span class="serif">expect.</span>
+          </h2>
+          <p class="muted" data-reveal style="--d: 120ms; margin-top: 1.25rem; max-width: 34ch;">
+            No account managers, no vague timelines, no surprises at handover. Just direct,
+            accountable work from people who care about the outcome.
+          </p>
+        </div>
+
+        <div class="why-list">
+          {why.map((item, i) => (
+            <div class="why-item" data-reveal style={`--d: ${i * 60}ms`}>
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta section">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2 data-reveal>Let's make something that lasts.</h2>
+          <p data-reveal style="--d: 80ms">
+            If you are planning a new site, a rebuild or a product that needs to feel as good
+            as it works, we would like to hear about it.
+          </p>
+        </div>
+        <div class="cta-actions" data-reveal style="--d: 140ms">
+          <a class="btn btn--light" href="/contact/">
+            Start a project
+            <Icon name="arrow" size={16} />
+          </a>
+          <a class="btn btn--ghost" href={`mailto:${site.email}`}>Email the studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

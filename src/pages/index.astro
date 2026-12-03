@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroArt from '../components/HeroArt.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Icon from '../components/Icon.astro';
+import { site, capabilities, services, projects, why, process } from '../data/site.js';
+
+const marquee = [...capabilities, ...capabilities];
+---
+<BaseLayout>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow" data-reveal>Independent digital studio</span>
+          <h1 class="hero-title" data-reveal style="--d: 60ms">
+            Digital products,<br />
+            built to <span class="serif">endure.</span>
+          </h1>
+          <p class="hero-lede" data-reveal style="--d: 120ms">
+            Harborly designs and builds websites, storefronts and web applications for
+            ambitious businesses — considered work, engineered to last.
+          </p>
+          <div class="hero-actions" data-reveal style="--d: 180ms">
+            <a class="btn" href="/contact/">
+              Start a project
+              <Icon name="arrow" size={16} />
+            </a>
+            <a class="btn btn--ghost" href="/services/">Explore services</a>
+          </div>
+          <dl class="hero-meta" data-reveal style="--d: 240ms">
+            <div>
+              <dt>Focus</dt>
+              <dd>Design &amp; engineering</dd>
+            </div>
+            <div>
+              <dt>Working</dt>
+              <dd>Worldwide, remotely</dd>
+            </div>
+            <div>
+              <dt>Approach</dt>
+              <dd>Senior, end to end</dd>
+            </div>
+          </dl>
+        </div>
+
+        <HeroArt />
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITY MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {marquee.map((item) => <span>{item}</span>)}
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="container">
+      <div class="intro-grid">
+        <div>
+          <span class="eyebrow" data-reveal>What we do</span>
+          <h2 class="statement" data-reveal style="--d: 60ms">
+            A studio for businesses that care how the details feel.
+          </h2>
+        </div>
+        <div class="intro-cols" data-reveal style="--d: 120ms">
+          <p>
+            Harborly is an independent digital studio. We work with founders and teams who
+            want more than a template — a digital presence with a clear point of view and a
+            solid foundation underneath.
+          </p>
+          <p>
+            Every project is handled by the same small, senior team from first conversation
+            to launch. No layers, no handoffs, no work that looks good but quietly falls
+            apart.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHead
+        eyebrow="Capabilities"
+        title={'Six ways we help you <span class="serif">ship better work.</span>'}
+        text="From the first sketch to the day after launch — design, engineering and care for the whole life of a digital product."
+      />
+
+      <div class="svc-list">
+        {services.map((s) => (
+          <a class="svc-row" href={`/services/#${s.slug}`} data-reveal>
+            <span class="num">{s.index}</span>
+            <h3>{s.title}</h3>
+            <p>{s.tagline}</p>
+            <span class="go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+          </a>
+        ))}
+      </div>
+
+      <div class="page-actions">
+        <a class="link" href="/services/">
+          Explore all services
+          <Icon name="arrow" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section section--dark">
+    <div class="container">
+      <SectionHead
+        eyebrow="Selected work"
+        title={'A look at what <span class="serif">we build.</span>'}
+        text="Concept and studio projects — a sense of how we think about structure, identity and craft."
+      />
+
+      <div class="work-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-sticky">
+          <span class="eyebrow" data-reveal>Why Harborly</span>
+          <h2 class="h2" data-reveal style="--d: 60ms">
+            Small team.<br />
+            Senior hands.<br />
+            <span class="serif">No handoffs.</span>
+          </h2>
+          <p class="muted" data-reveal style="--d: 120ms; margin-top: 1.25rem; max-width: 34ch;">
+            We keep the studio deliberately compact so the work stays direct, consistent and
+            genuinely accountable.
+          </p>
+          <div class="page-actions" data-reveal style="--d: 180ms">
+            <a class="link" href="/about/">
+              More about the studio
+              <Icon name="arrow" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div class="why-list">
+          {why.map((item, i) => (
+            <div class="why-item" data-reveal style={`--d: ${i * 60}ms`}>
+              <span class="n">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section section--paper2">
+    <div class="container">
+      <SectionHead
+        eyebrow="How we work"
+        title={'A clear process, <span class="serif">without the theatre.</span>'}
+        text="Four stages, each with a clear outcome — so you always know where the project is and what happens next."
+      />
+
+      <div class="process-grid">
+        {process.map((step, i) => (
+          <div class="step" data-reveal style={`--d: ${i * 70}ms`}>
+            <span class="num">{step.step}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta section">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2 data-reveal>Have a project in mind?</h2>
+          <p data-reveal style="--d: 80ms">
+            Tell us what you are building, what is getting in the way, and what a good
+            outcome looks like. We will reply with a clear next step.
+          </p>
+        </div>
+        <div class="cta-actions" data-reveal style="--d: 140ms">
+          <a class="btn btn--light" href="/contact/">
+            Start a project
+            <Icon name="arrow" size={16} />
+          </a>
+          <a class="btn btn--ghost" href={`mailto:${site.email}`}>Email the studio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

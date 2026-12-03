@@ -1,0 +1,8 @@
+---
+const { eyebrow, title, text } = Astro.props;
+---
+<div class="section-head" data-reveal>
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <h2 set:html={title} />
+  {text && <p>{text}</p>}
+</div>

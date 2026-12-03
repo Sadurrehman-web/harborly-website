@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+---
+<BaseLayout title="Page not found" noindex={true}>
+  <section class="err-wrap">
+    <div class="container">
+      <div class="err-code" data-reveal>4<span class="wave">0</span>4</div>
+      <h1 class="h2" data-reveal style="--d: 80ms">This page drifted out to sea.</h1>
+      <p class="lede" data-reveal style="--d: 140ms; margin-inline: auto;">
+        The link may be old, or the page may have moved. Let's get you back to dry land.
+      </p>
+      <div class="page-actions" data-reveal style="--d: 200ms; justify-content: center;">
+        <a class="btn" href="/">
+          Back to home
+          <Icon name="arrow" size={16} />
+        </a>
+        <a class="btn btn--ghost" href="/contact/">Contact the studio</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
