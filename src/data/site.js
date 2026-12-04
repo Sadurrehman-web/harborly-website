@@ -78,7 +78,7 @@ export const services = [
       'Good commerce design removes friction. We design the journey from discovery to purchase so customers can see where they are and what happens next.',
       'We build storefronts that are quick, mobile-first and honest about stock, shipping and price — the details that quietly shape a buying decision.',
     ],
-    deliverables: ['Storefront design', 'Product & checkout flows', 'Store setup', 'Launch & handover'],
+    deliverables: ['Storefront design', 'Product & checkout flows', 'Product & content setup', 'Launch & handover'],
     goodFor: 'Retail brands, makers, direct-to-consumer',
     icon: 'cart',
   },
