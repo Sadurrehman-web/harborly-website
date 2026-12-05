@@ -155,7 +155,7 @@ export const projects = [
     tags: ['E-commerce', 'Art direction', 'Front-end'],
     accent: '#e7c9d4',
     image: '/images/projects/fashion-hero.jpg',
-    imageAlt: 'A monochrome fashion editorial portrait',
+    imageAlt: 'A monochrome menswear editorial portrait',
     preview: '/images/previews/maison-mode.jpg',
   },
   {
