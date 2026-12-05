@@ -5,12 +5,32 @@
 (() => {
   const doc = document;
 
-  /* ---------- header scroll state ---------- */
+  /* ---------- header state, scroll progress, hero parallax ---------- */
   const head = doc.getElementById('site-head');
-  if (head) {
+  const progress = doc.getElementById('scroll-progress');
+  const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const heroGlow = doc.querySelector('.hero-bg .glow');
+  const heroGhost = doc.querySelector('.hero-bg .ghost');
+  const heroArt = doc.querySelector('.hero-art');
+
+  if (head || progress || heroArt) {
     let ticking = false;
     const update = () => {
-      head.classList.toggle('is-scrolled', window.scrollY > 12);
+      const y = window.scrollY || window.pageYOffset;
+
+      if (head) head.classList.toggle('is-scrolled', y > 12);
+
+      if (progress) {
+        const max = doc.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + '%';
+      }
+
+      if (!reduceMotionQuery.matches && y < window.innerHeight * 1.4) {
+        if (heroGlow) heroGlow.style.transform = `translate3d(0, ${y * 0.06}px, 0)`;
+        if (heroGhost) heroGhost.style.transform = `translate3d(0, ${y * -0.05}px, 0)`;
+        if (heroArt) heroArt.style.transform = `translate3d(0, ${y * -0.03}px, 0)`;
+      }
+
       ticking = false;
     };
     const onScroll = () => {

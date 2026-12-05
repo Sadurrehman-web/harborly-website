@@ -11,6 +11,11 @@ const marquee = [...capabilities, ...capabilities];
 <BaseLayout>
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="glow"></div>
+      <div class="ghost">Harborly</div>
+    </div>
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
@@ -46,7 +51,9 @@ const marquee = [...capabilities, ...capabilities];
           </dl>
         </div>
 
-        <HeroArt />
+        <div class="hero-visual">
+          <HeroArt />
+        </div>
       </div>
     </div>
   </section>
@@ -96,6 +103,7 @@ const marquee = [...capabilities, ...capabilities];
         {services.map((s) => (
           <a class="svc-row" href={`/services/#${s.slug}`} data-reveal>
             <span class="num">{s.index}</span>
+            <span class="svc-ico" aria-hidden="true"><Icon name={s.icon} size={21} /></span>
             <h3>{s.title}</h3>
             <p>{s.tagline}</p>
             <span class="go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
@@ -118,11 +126,11 @@ const marquee = [...capabilities, ...capabilities];
       <SectionHead
         eyebrow="Concept work"
         title={'A look at how we <span class="serif">think.</span>'}
-        text="A sense of how we approach structure, identity and craft."
+        text="Self-initiated studies in structure, identity and craft — a sense of how we approach the work."
       />
 
       <div class="work-grid">
-        {projects.map((project) => <ProjectCard project={project} />)}
+        {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
       </div>
 
       <p class="work-note" data-reveal>

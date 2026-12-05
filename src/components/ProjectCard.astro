@@ -1,23 +1,36 @@
 ---
-const { project } = Astro.props;
+const { project, index = 0 } = Astro.props;
+const idx = String(index + 1).padStart(2, '0');
 ---
-<article class={`work-card${project.wide ? ' work-card--wide' : ''}`} data-reveal>
-  <div class="work-media">
-    <img
-      src={project.image}
-      alt={project.alt}
-      width="1200"
-      height="750"
-      loading="lazy"
-      decoding="async"
-    />
-    <span class="work-flag">{project.label}</span>
+<article class="work-card">
+  <div class="work-frame">
+    <div class="work-chrome" aria-hidden="true">
+      <i></i><i></i><i></i>
+      <span class="work-url">Concept / {project.name}</span>
+    </div>
+    <div class="work-media">
+      <img
+        src={project.image}
+        alt={project.alt}
+        width="1200"
+        height="750"
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="work-flag">{project.label}</span>
+    </div>
   </div>
-  <div class="work-body">
+  <div class="work-info">
     <div>
-      <h3>{project.name}</h3>
+      <div class="work-title">
+        <span class="work-idx">{idx}</span>
+        <h3>{project.name}</h3>
+      </div>
       <p>{project.summary}</p>
     </div>
-    <div class="work-meta">{project.category}<br />{project.year}</div>
+    <ul class="work-tags">
+      <li>{project.category}</li>
+      <li>{project.year}</li>
+    </ul>
   </div>
 </article>

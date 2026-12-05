@@ -2,34 +2,34 @@
 
 <defs>
   <radialGradient id="glow" cx="50%" cy="43%" r="55%">
-    <stop offset="0" stop-color="#e4572e" stop-opacity="0.22"/>
-    <stop offset="100%" stop-color="#e4572e" stop-opacity="0"/>
+    <stop offset="0" stop-color="#e2593a" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#e2593a" stop-opacity="0"/>
   </radialGradient>
   <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-    <circle cx="1.5" cy="1.5" r="1.1" fill="#f4efe4" fill-opacity="0.13"/>
+    <circle cx="1.5" cy="1.5" r="1.1" fill="#f6f0e4" fill-opacity="0.13"/>
   </pattern>
 </defs>
-<rect width="1000" height="1200" fill="#0b1a1e"/>
+<rect width="1000" height="1200" fill="#0a181c"/>
 <rect width="1000" height="1200" fill="url(#dots)"/>
 <rect width="1000" height="1200" fill="url(#glow)"/>
 <g>
-  <circle cx="500" cy="520" r="380" fill="none" stroke="#f4efe4" stroke-opacity="0.090"/><circle cx="500" cy="520" r="320" fill="none" stroke="#f4efe4" stroke-opacity="0.125" stroke-dasharray="2 9"/><circle cx="500" cy="520" r="260" fill="none" stroke="#f4efe4" stroke-opacity="0.160"/><circle cx="500" cy="520" r="200" fill="none" stroke="#f4efe4" stroke-opacity="0.195" stroke-dasharray="2 9"/><circle cx="500" cy="520" r="140" fill="none" stroke="#f4efe4" stroke-opacity="0.230"/><circle cx="500" cy="520" r="80" fill="none" stroke="#f4efe4" stroke-opacity="0.265"/>
-  <path d="M500 520 L620.0 520.0" stroke="#f4efe4" stroke-opacity="0.28"/><path d="M500 520 L552.3 572.3" stroke="#f4efe4" stroke-opacity="0.28"/><path d="M500 520 L500.0 640.0" stroke="#f4efe4" stroke-opacity="0.28"/><path d="M500 520 L447.7 572.3" stroke="#f4efe4" stroke-opacity="0.28"/><path d="M500 520 L380.0 520.0" stroke="#f4efe4" stroke-opacity="0.28"/><path d="M500 520 L447.7 467.7" stroke="#f4efe4" stroke-opacity="0.28"/><path d="M500 520 L500.0 400.0" stroke="#f4efe4" stroke-opacity="0.28"/><path d="M500 520 L552.3 467.7" stroke="#f4efe4" stroke-opacity="0.28"/>
-  <path d="M0 520h1000" stroke="#f4efe4" stroke-opacity="0.12"/>
-  <path d="M500 60v1080" stroke="#f4efe4" stroke-opacity="0.12"/>
+  <circle cx="500" cy="520" r="380" fill="none" stroke="#f6f0e4" stroke-opacity="0.090"/><circle cx="500" cy="520" r="320" fill="none" stroke="#f6f0e4" stroke-opacity="0.125" stroke-dasharray="2 9"/><circle cx="500" cy="520" r="260" fill="none" stroke="#f6f0e4" stroke-opacity="0.160"/><circle cx="500" cy="520" r="200" fill="none" stroke="#f6f0e4" stroke-opacity="0.195" stroke-dasharray="2 9"/><circle cx="500" cy="520" r="140" fill="none" stroke="#f6f0e4" stroke-opacity="0.230"/><circle cx="500" cy="520" r="80" fill="none" stroke="#f6f0e4" stroke-opacity="0.265"/>
+  <path d="M500 520 L620.0 520.0" stroke="#f6f0e4" stroke-opacity="0.28"/><path d="M500 520 L552.3 572.3" stroke="#f6f0e4" stroke-opacity="0.28"/><path d="M500 520 L500.0 640.0" stroke="#f6f0e4" stroke-opacity="0.28"/><path d="M500 520 L447.7 572.3" stroke="#f6f0e4" stroke-opacity="0.28"/><path d="M500 520 L380.0 520.0" stroke="#f6f0e4" stroke-opacity="0.28"/><path d="M500 520 L447.7 467.7" stroke="#f6f0e4" stroke-opacity="0.28"/><path d="M500 520 L500.0 400.0" stroke="#f6f0e4" stroke-opacity="0.28"/><path d="M500 520 L552.3 467.7" stroke="#f6f0e4" stroke-opacity="0.28"/>
+  <path d="M0 520h1000" stroke="#f6f0e4" stroke-opacity="0.12"/>
+  <path d="M500 60v1080" stroke="#f6f0e4" stroke-opacity="0.12"/>
 </g>
-<circle cx="500" cy="520" r="20" fill="none" stroke="#e4572e" stroke-opacity="0.55"/>
-<circle cx="500" cy="520" r="9" fill="#e4572e"/>
-<path d="M120 300 A 430 430 0 0 1 880 420" fill="none" stroke="#e4572e" stroke-opacity="0.45" stroke-width="1.5"/>
+<circle cx="500" cy="520" r="20" fill="none" stroke="#e2593a" stroke-opacity="0.55"/>
+<circle cx="500" cy="520" r="9" fill="#e2593a"/>
+<path d="M120 300 A 430 430 0 0 1 880 420" fill="none" stroke="#e2593a" stroke-opacity="0.45" stroke-width="1.5"/>
 <g>
-  <path d="M40 860 C 180 820, 300 890, 440 854 S 720 810, 960 850" fill="none" stroke="#f4efe4" stroke-opacity="0.300"/><path d="M40 905 C 180 865, 300 935, 440 899 S 720 855, 960 895" fill="none" stroke="#f4efe4" stroke-opacity="0.240"/><path d="M40 950 C 180 910, 300 980, 440 944 S 720 900, 960 940" fill="none" stroke="#f4efe4" stroke-opacity="0.180"/><path d="M40 995 C 180 955, 300 1025, 440 989 S 720 945, 960 985" fill="none" stroke="#f4efe4" stroke-opacity="0.120"/>
+  <path d="M40 860 C 180 820, 300 890, 440 854 S 720 810, 960 850" fill="none" stroke="#f6f0e4" stroke-opacity="0.300"/><path d="M40 905 C 180 865, 300 935, 440 899 S 720 855, 960 895" fill="none" stroke="#f6f0e4" stroke-opacity="0.240"/><path d="M40 950 C 180 910, 300 980, 440 944 S 720 900, 960 940" fill="none" stroke="#f6f0e4" stroke-opacity="0.180"/><path d="M40 995 C 180 955, 300 1025, 440 989 S 720 945, 960 985" fill="none" stroke="#f6f0e4" stroke-opacity="0.120"/>
 </g>
-<g fill="#f4efe4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3">
+<g fill="#f6f0e4" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="3">
   <text x="60" y="100" fill-opacity="0.6">HARBORLY / STUDIO PLAN</text>
   <text x="60" y="124" fill-opacity="0.32">43° 12' N — 70° 04' W</text>
   <text x="940" y="1130" text-anchor="end" fill-opacity="0.32">SHEET 01 / 01</text>
 </g>
-<rect x="24" y="24" width="952" height="1152" fill="none" stroke="#f4efe4" stroke-opacity="0.12"/>
+<rect x="24" y="24" width="952" height="1152" fill="none" stroke="#f6f0e4" stroke-opacity="0.12"/>
 
   <filter id="g5">
     <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>

@@ -1,7 +1,8 @@
 ---
-// Inline hero artwork: a technical "harbor chart" with a beacon.
+// Inline hero artwork: a technical "harbor chart" with a beacon, built entirely from code.
 ---
 <div class="hero-art" data-reveal style="--d: 160ms">
+  <span class="hero-tag">Beacon 01 — independent studio</span>
   <svg
     viewBox="0 0 720 900"
     preserveAspectRatio="xMidYMid slice"
@@ -9,105 +10,109 @@
     focusable="false"
   >
     <defs>
-      <radialGradient id="beaconGlow" cx="50%" cy="33%" r="58%">
-        <stop offset="0%" stop-color="#e4572e" stop-opacity="0.26" />
-        <stop offset="52%" stop-color="#e4572e" stop-opacity="0.05" />
-        <stop offset="100%" stop-color="#e4572e" stop-opacity="0" />
+      <radialGradient id="beaconGlow" cx="50%" cy="34%" r="58%">
+        <stop offset="0%" stop-color="#e2593a" stop-opacity="0.3" />
+        <stop offset="50%" stop-color="#e2593a" stop-opacity="0.06" />
+        <stop offset="100%" stop-color="#e2593a" stop-opacity="0" />
       </radialGradient>
       <pattern id="chartDots" width="18" height="18" patternUnits="userSpaceOnUse">
-        <circle cx="1.5" cy="1.5" r="1.1" fill="#f4efe4" fill-opacity="0.16" />
+        <circle cx="1.5" cy="1.5" r="1.1" fill="#f6f0e4" fill-opacity="0.15" />
       </pattern>
       <linearGradient id="waveFade" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#f4efe4" stop-opacity="0.04" />
-        <stop offset="0.5" stop-color="#f4efe4" stop-opacity="0.55" />
-        <stop offset="1" stop-color="#f4efe4" stop-opacity="0.04" />
+        <stop offset="0" stop-color="#f6f0e4" stop-opacity="0.03" />
+        <stop offset="0.5" stop-color="#f6f0e4" stop-opacity="0.6" />
+        <stop offset="1" stop-color="#f6f0e4" stop-opacity="0.03" />
+      </linearGradient>
+      <linearGradient id="edgeFade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0a181c" stop-opacity="0" />
+        <stop offset="1" stop-color="#0a181c" stop-opacity="0.85" />
       </linearGradient>
     </defs>
 
-    <rect width="720" height="900" fill="#0b1a1e" />
+    <rect width="720" height="900" fill="#0a181c" />
     <rect width="720" height="900" fill="url(#chartDots)" />
     <rect width="720" height="900" fill="url(#beaconGlow)" />
 
-    <g class="contour" stroke="#f4efe4" fill="none">
-      <circle cx="360" cy="390" r="330" stroke-opacity="0.1" />
-      <circle cx="360" cy="390" r="272" stroke-opacity="0.13" stroke-dasharray="1 7" />
-      <circle cx="360" cy="390" r="214" stroke-opacity="0.16" />
-      <circle cx="360" cy="390" r="156" stroke-opacity="0.2" stroke-dasharray="1 6" />
-      <circle cx="360" cy="390" r="98" stroke-opacity="0.26" />
+    <g class="contour" stroke="#f6f0e4" fill="none">
+      <circle cx="360" cy="376" r="336" stroke-opacity="0.08" />
+      <circle cx="360" cy="376" r="276" stroke-opacity="0.12" stroke-dasharray="1 7" />
+      <circle cx="360" cy="376" r="216" stroke-opacity="0.15" />
+      <circle cx="360" cy="376" r="156" stroke-opacity="0.2" stroke-dasharray="1 6" />
+      <circle cx="360" cy="376" r="98" stroke-opacity="0.26" />
 
-      <path d="M0 390h720" stroke-opacity="0.12" />
-      <path d="M360 60v780" stroke-opacity="0.12" />
+      <path d="M24 376h672" stroke-opacity="0.1" />
+      <path d="M360 40v860" stroke-opacity="0.1" />
 
-      <path d="M60 520h600" stroke-opacity="0.42" />
-      <path d="M60 528h600" stroke-opacity="0.18" />
+      <path d="M40 520h640" stroke-opacity="0.4" />
+      <path d="M40 529h640" stroke-opacity="0.16" />
 
       <path
-        d="M60 520 C 160 470, 260 570, 360 520 S 560 470, 660 520"
+        d="M40 520 C 150 468, 260 572, 360 520 S 570 468, 680 520"
         stroke="url(#waveFade)"
         stroke-width="1.4"
       />
-      <path
-        d="M40 620 C 160 560, 250 670, 380 610 S 580 550, 700 610"
-        stroke-opacity="0.18"
-      />
-      <path
-        d="M60 700 C 180 650, 280 740, 400 690 S 600 640, 690 700"
-        stroke-opacity="0.12"
-      />
+      <path d="M24 620 C 150 558, 250 672, 388 610 S 592 550, 700 612" stroke-opacity="0.16" />
+      <path d="M40 700 C 170 648, 280 742, 408 690 S 606 640, 690 700" stroke-opacity="0.1" />
 
-      <path d="M120 390 A 240 240 0 0 1 600 390" stroke-opacity="0.22" />
-      <path
-        d="M180 390 A 180 180 0 0 1 540 390"
-        stroke-opacity="0.14"
-        stroke-dasharray="2 8"
-      />
+      <path d="M120 376 A 240 240 0 0 1 600 376" stroke-opacity="0.2" />
+      <path d="M180 376 A 180 180 0 0 1 540 376" stroke-opacity="0.13" stroke-dasharray="2 8" />
+
+      <!-- radius scale -->
+      <path d="M360 376 L360 40" stroke-opacity="0.14" stroke-dasharray="2 6" />
+      <g stroke-opacity="0.3">
+        <path d="M352 140h16" /><path d="M348 220h24" /><path d="M352 300h16" />
+      </g>
+    </g>
+
+    <!-- corner ticks -->
+    <g stroke="#f6f0e4" stroke-opacity="0.34" fill="none">
+      <path d="M40 64V40h24" /><path d="M680 40h-24v24" />
+      <path d="M40 836v24h24" /><path d="M680 860h-24v-24" />
     </g>
 
     <g>
-      <circle
-        class="beacon-ring"
-        cx="360"
-        cy="300"
-        r="26"
-        stroke="#e4572e"
-        stroke-width="1.4"
-        fill="none"
-      />
-      <circle
-        class="beacon-ring"
-        cx="360"
-        cy="300"
-        r="26"
-        stroke="#e4572e"
-        stroke-width="1.4"
-        fill="none"
-        style="animation-delay: 1.1s"
-      />
-      <circle
-        class="beacon-ring"
-        cx="360"
-        cy="300"
-        r="26"
-        stroke="#e4572e"
-        stroke-width="1.4"
-        fill="none"
-        style="animation-delay: 2.2s"
-      />
-      <circle cx="360" cy="300" r="16" fill="none" stroke="#e4572e" stroke-opacity="0.5" />
-      <circle class="beacon-dot" cx="360" cy="300" r="8.5" fill="#e4572e" />
+      <circle class="beacon-ring" cx="360" cy="292" r="26" stroke="#e2593a" stroke-width="1.4" fill="none" />
+      <circle class="beacon-ring" cx="360" cy="292" r="26" stroke="#e2593a" stroke-width="1.4" fill="none" style="animation-delay: 1.1s" />
+      <circle class="beacon-ring" cx="360" cy="292" r="26" stroke="#e2593a" stroke-width="1.4" fill="none" style="animation-delay: 2.2s" />
+      <circle cx="360" cy="292" r="16" fill="none" stroke="#e2593a" stroke-opacity="0.5" />
+      <circle class="beacon-dot" cx="360" cy="292" r="8.5" fill="#e2593a" />
     </g>
 
+    <!-- compass -->
+    <g transform="translate(632 300)" stroke="#f6f0e4" fill="none">
+      <circle r="30" stroke-opacity="0.22" />
+      <path d="M0 -30V-18M0 30V18M-30 0H-18M30 0H18" stroke-opacity="0.34" />
+      <path d="M0 -18L6 0L0 18L-6 0Z" fill="#e2593a" stroke="none" />
+    </g>
+    <text x="632" y="248" text-anchor="middle" fill="#f6f0e4" fill-opacity="0.4"
+      font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2.4">N</text>
+
+    <rect x="0" y="640" width="720" height="260" fill="url(#edgeFade)" />
+
     <g
-      fill="#f4efe4"
+      fill="#f6f0e4"
       font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
       font-size="11"
       letter-spacing="2.2"
     >
-      <text x="660" y="58" text-anchor="end" fill-opacity="0.3">43° 12' N / 70° 04' W</text>
-      <text x="60" y="858" fill-opacity="0.28">BEACON 01 — INDEPENDENT STUDIO</text>
+      <text x="680" y="70" text-anchor="end" fill-opacity="0.34">43° 12' N / 70° 04' W</text>
+      <text x="680" y="88" text-anchor="end" fill-opacity="0.2">SCALE 1 : 50 000</text>
+      <text x="40" y="852" fill-opacity="0.3">HARBORLY / CHART 01</text>
     </g>
 
-    <rect x="16" y="16" width="688" height="868" fill="none" stroke="#f4efe4" stroke-opacity="0.1" />
+    <rect x="16" y="16" width="688" height="868" fill="none" stroke="#f6f0e4" stroke-opacity="0.1" />
   </svg>
-  <span class="hero-tag">Harborly — Independent studio</span>
+
+  <div class="hero-card">
+    <div class="hero-card__head">
+      <span>Selected work</span>
+      <span>04</span>
+    </div>
+    <ul>
+      <li>Concept commerce</li>
+      <li>Product &amp; marketing sites</li>
+      <li>Web applications</li>
+      <li>Brand &amp; editorial</li>
+    </ul>
+  </div>
 </div>

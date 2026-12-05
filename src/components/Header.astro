@@ -10,6 +10,21 @@ const isActive = (href) => {
 };
 ---
 <header class="site-head" id="site-head">
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar__row">
+        <span class="topbar__status">
+          <span class="pulse" aria-hidden="true"></span>
+          Independent development studio
+        </span>
+        <span class="topbar__meta">
+          <span>Design &amp; engineering</span>
+          <span>Remote — worldwide</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
     <nav class="nav" aria-label="Primary">
       <a href="/" class="brand" aria-label="Harborly — home">
@@ -45,6 +60,8 @@ const isActive = (href) => {
       </div>
     </nav>
   </div>
+
+  <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
 
   <div class="menu" id="menu" aria-hidden="true" inert data-menu>
     <div class="container">

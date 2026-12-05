@@ -11,14 +11,14 @@ import os
 PUBLIC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "public")
 IMAGES = os.path.join(PUBLIC, "images")
 
-INK = "#0b1a1e"
-INK_2 = "#10262b"
-PAPER = "#f4efe4"
-PAPER_2 = "#ece4d4"
-ACCENT = "#e4572e"
+INK = "#0a181c"
+INK_2 = "#0e242a"
+PAPER = "#f6f0e4"
+PAPER_2 = "#ece3d2"
+ACCENT = "#e2593a"
 ACCENT_2 = "#c8431f"
-SAGE = "#7e9885"
-SEA = "#14494a"
+SAGE = "#7f9a88"
+SEA = "#16504f"
 
 
 def write(name: str, body: str) -> None:
@@ -207,7 +207,7 @@ def meridian() -> None:
   <rect x="600" y="255" width="510" height="135" rx="16" fill="{PAPER}" fill-opacity="0.07" stroke="{PAPER}" stroke-opacity="0.18"/>
   <rect x="90" y="430" width="1020" height="230" rx="16" fill="{PAPER}" fill-opacity="0.05" stroke="{PAPER}" stroke-opacity="0.16"/>
 </g>
-{bars}
+{''.join(bars)}
 <path d="M130 360h410" stroke="{PAPER}" stroke-opacity="0.2"/>
 <path d="M620 150h180" stroke="{PAPER}" stroke-opacity="0.25"/>
 <path d="M620 180h120" stroke="{PAPER}" stroke-opacity="0.12"/>
