@@ -1,0 +1,474 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import Icon from '../../components/Icon.astro';
+const mains = [
+  { img: 'savor-dish', name: 'Seared Sea Bass', desc: 'Citrus, shaved fennel, herb oil', price: '$34' },
+  { img: 'savor-dish2', name: 'Aged Ribeye', desc: 'Bone marrow, shallot, red wine', price: '$48' },
+];
+---
+<DemoLayout
+  title="Savor House — Restaurant"
+  description="A concept restaurant website: warm food photography, an elegant menu and a simple reservation flow."
+>
+  <div class="sv">
+    <header class="sv-nav">
+      <a class="sv-logo" href="/work/savor-house/">Savor<em>House</em></a>
+      <nav class="sv-links" aria-label="Savor House">
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+        <a href="#reserve">Reservations</a>
+      </nav>
+      <a class="sv-book" href="#reserve">Reserve a table</a>
+    </header>
+
+    <section class="sv-hero">
+      <img src="/images/projects/savor-hero.jpg" alt="A candlelit table at Savor House" width="1600" height="1000" />
+      <div class="sv-hero__veil"></div>
+      <div class="sv-hero__inner">
+        <span class="sv-eyebrow">Modern seasonal kitchen</span>
+        <h1>Dinner, done properly.</h1>
+        <p>Seasonal plates, a short wine list and a room built for lingering.</p>
+        <div class="sv-hero__actions">
+          <a class="sv-cta" href="#reserve">Reserve a table</a>
+          <a class="sv-cta sv-cta--ghost" href="#menu">View the menu</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-story" id="story">
+      <div class="sv-story__copy">
+        <span class="sv-eyebrow">Our story</span>
+        <h2>Cooked close to the source.</h2>
+        <p>
+          We build the menu around what is good that week — from small growers, day boats and
+          a butcher we have known for years. Nothing fussy, just food treated with respect.
+        </p>
+        <div class="sv-meta">
+          <span><Icon name="clock" size={16} /> Tue–Sun · 5pm–11pm</span>
+          <span><Icon name="map-pin" size={16} /> 14 Wharf Lane, Old Town</span>
+        </div>
+      </div>
+      <div class="sv-story__media">
+        <img src="/images/projects/savor-int.jpg" alt="The dining room at Savor House" width="1200" height="800" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="sv-menu" id="menu">
+      <div class="sv-head">
+        <span class="sv-eyebrow">The menu</span>
+        <h2>This week at the pass</h2>
+      </div>
+
+      <div class="sv-featured">
+        {mains.map((m) => (
+          <article class="sv-dish">
+            <div class="sv-dish__media">
+              <img src={`/images/projects/${m.img}.jpg`} alt={m.name} width="1000" height="700" loading="lazy" />
+            </div>
+            <div class="sv-dish__body">
+              <div>
+                <h3>{m.name}</h3>
+                <p>{m.desc}</p>
+              </div>
+              <span class="sv-dish__price">{m.price}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <ul class="sv-list">
+        <li><span>Burrata &amp; heirloom tomato</span><em>$16</em></li>
+        <li><span>Hand-cut tagliatelle, wild mushroom</span><em>$26</em></li>
+        <li><span>Charred hispi, romesco</span><em>$18</em></li>
+        <li><span>Dark chocolate &amp; sea salt tart</span><em>$14</em></li>
+      </ul>
+    </section>
+
+    <section class="sv-reserve" id="reserve">
+      <div class="sv-reserve__copy">
+        <h2>Reserve a table</h2>
+        <p>We hold a few tables back each evening — book online and we will confirm by reply.</p>
+      </div>
+      <form class="sv-form" onsubmit="return false">
+        <label>Date<input type="text" value="Fri, 12 June" /></label>
+        <label>Time<input type="text" value="7:30 pm" /></label>
+        <label>Guests<input type="text" value="2" /></label>
+        <label>Name<input type="text" placeholder="Your name" /></label>
+        <button type="submit">Request booking</button>
+      </form>
+    </section>
+
+    <footer class="sv-foot">
+      <span class="sv-logo">Savor<em>House</em></span>
+      <p>Fictional restaurant · a self-initiated concept by Harborly</p>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style>
+  .sv {
+    --sv-dark: #17110c;
+    --sv-dark-2: #1f1710;
+    --sv-cream: #f4ead9;
+    --sv-terra: #b4552d;
+    --sv-glow: #e79b73;
+    --sv-sand: #d8c3a0;
+    background: var(--sv-dark);
+    color: var(--sv-cream);
+    font-family: var(--font-body);
+  }
+
+  .sv-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.2rem clamp(1.25rem, 5vw, 4rem);
+    border-bottom: 1px solid rgba(244, 234, 217, 0.12);
+  }
+
+  .sv-logo {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .sv-logo em {
+    color: var(--sv-glow);
+    font-style: italic;
+    margin-left: 0.15em;
+  }
+
+  .sv-links {
+    display: flex;
+    gap: 1.6rem;
+    font-size: 0.92rem;
+    color: var(--sv-sand);
+  }
+
+  .sv-links a:hover {
+    color: var(--sv-cream);
+  }
+
+  .sv-book {
+    border: 1px solid rgba(231, 155, 115, 0.5);
+    color: var(--sv-glow);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .sv-book:hover {
+    background: var(--sv-terra);
+    color: #fff;
+  }
+
+  .sv-hero {
+    position: relative;
+    min-height: 76vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .sv-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sv-hero__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(23, 17, 12, 0.85), rgba(23, 17, 12, 0.3) 65%, transparent);
+  }
+
+  .sv-hero__inner {
+    position: relative;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+    max-width: 680px;
+  }
+
+  .sv-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sv-glow);
+  }
+
+  .sv-hero h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(3rem, 7.5vw, 6rem);
+    line-height: 0.96;
+    margin-top: 1rem;
+  }
+
+  .sv-hero p {
+    margin: 1.1rem 0 1.8rem;
+    max-width: 40ch;
+    color: #ecdcc4;
+    font-size: 1.1rem;
+  }
+
+  .sv-hero__actions {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .sv-cta {
+    display: inline-block;
+    background: var(--sv-terra);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.85rem 1.6rem;
+    font-size: 0.95rem;
+    transition: transform 0.3s, filter 0.3s;
+  }
+
+  .sv-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  .sv-cta--ghost {
+    background: transparent;
+    border: 1px solid rgba(244, 234, 217, 0.4);
+    color: var(--sv-cream);
+  }
+
+  .sv-story,
+  .sv-menu,
+  .sv-reserve {
+    padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .sv-story {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    background: var(--sv-dark-2);
+  }
+
+  .sv-story h2,
+  .sv-head h2,
+  .sv-reserve h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    margin-top: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .sv-story p {
+    margin-top: 1rem;
+    color: #d8c3a0;
+    max-width: 48ch;
+  }
+
+  .sv-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--sv-cream);
+  }
+
+  .sv-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sv-meta svg {
+    color: var(--sv-terra);
+  }
+
+  .sv-story__media img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .sv-head {
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+  }
+
+  .sv-featured {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .sv-dish {
+    background: var(--sv-dark-2);
+    border: 1px solid rgba(244, 234, 217, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .sv-dish__media {
+    aspect-ratio: 10 / 7;
+    overflow: hidden;
+  }
+
+  .sv-dish__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .sv-dish:hover .sv-dish__media img {
+    transform: scale(1.05);
+  }
+
+  .sv-dish__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem;
+  }
+
+  .sv-dish h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.35rem;
+  }
+
+  .sv-dish p {
+    margin-top: 0.3rem;
+    color: #c9b291;
+    font-size: 0.88rem;
+  }
+
+  .sv-dish__price {
+    color: var(--sv-glow);
+    font-weight: 600;
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+
+  .sv-list {
+    margin-top: 2.5rem;
+    display: grid;
+    gap: 1px;
+    background: rgba(244, 234, 217, 0.12);
+    border-top: 1px solid rgba(244, 234, 217, 0.12);
+  }
+
+  .sv-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0.25rem;
+    background: var(--sv-dark);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+  }
+
+  .sv-list em {
+    color: var(--sv-glow);
+    font-style: normal;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .sv-reserve {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    background: var(--sv-dark-2);
+  }
+
+  .sv-reserve p {
+    margin-top: 1rem;
+    color: #d8c3a0;
+    max-width: 40ch;
+  }
+
+  .sv-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .sv-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sv-sand);
+  }
+
+  .sv-form input {
+    background: var(--sv-dark);
+    border: 1px solid rgba(244, 234, 217, 0.18);
+    color: var(--sv-cream);
+    padding: 0.75rem 0.9rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .sv-form input:focus {
+    outline: none;
+    border-color: var(--sv-terra);
+  }
+
+  .sv-form button {
+    grid-column: 1 / -1;
+    background: var(--sv-terra);
+    color: #fff;
+    border: none;
+    padding: 0.9rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  .sv-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 2rem clamp(1.25rem, 5vw, 4rem);
+    border-top: 1px solid rgba(244, 234, 217, 0.12);
+    color: var(--sv-sand);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 860px) {
+    .sv-links {
+      display: none;
+    }
+    .sv-story,
+    .sv-reserve {
+      grid-template-columns: 1fr;
+    }
+    .sv-featured {
+      grid-template-columns: 1fr;
+    }
+    .sv-form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

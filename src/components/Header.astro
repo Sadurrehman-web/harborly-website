@@ -10,21 +10,6 @@ const isActive = (href) => {
 };
 ---
 <header class="site-head" id="site-head">
-  <div class="topbar">
-    <div class="container">
-      <div class="topbar__row">
-        <span class="topbar__status">
-          <span class="pulse" aria-hidden="true"></span>
-          Independent development studio
-        </span>
-        <span class="topbar__meta">
-          <span>Design &amp; engineering</span>
-          <span>Remote — worldwide</span>
-        </span>
-      </div>
-    </div>
-  </div>
-
   <div class="container">
     <nav class="nav" aria-label="Primary">
       <a href="/" class="brand" aria-label="Harborly — home">
@@ -43,7 +28,7 @@ const isActive = (href) => {
 
       <div class="nav-cta">
         <a class="btn" href="/contact/">
-          Start a project
+          Start a Project
           <Icon name="arrow" size={16} />
         </a>
         <button
@@ -55,7 +40,7 @@ const isActive = (href) => {
           aria-controls="menu"
           data-menu-toggle
         >
-          <span></span>
+          <Icon name="menu" size={20} />
         </button>
       </div>
     </nav>
@@ -74,12 +59,11 @@ const isActive = (href) => {
         ))}
       </nav>
       <div class="menu-foot">
-        {site.email && site.emailVerified ? (
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        ) : (
-          <span>Independent studio</span>
-        )}
+        <span>Independent studio</span>
         <span>Remote — working worldwide</span>
+        {site.email && site.emailVerified && (
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        )}
       </div>
     </div>
   </div>

@@ -1,0 +1,503 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import Icon from '../../components/Icon.astro';
+const listings = [
+  { img: 'estate-a', name: 'The Ridgeline House', price: '$2,450,000', addr: '12 Ridgeline Rd, Hillside', beds: '5', baths: '4', area: '4,200 sq ft' },
+  { img: 'estate-b', name: 'Marin Courtyard', price: '$1,190,000', addr: '48 Marin Ave, Westport', beds: '3', baths: '2', area: '2,100 sq ft' },
+  { img: 'estate-int', name: 'Alder Penthouse', price: '$1,780,000', addr: '9 Alder St, City Centre', beds: '3', baths: '3', area: '2,600 sq ft' },
+];
+---
+<DemoLayout
+  title="Estate & Co. — Real estate"
+  description="A concept real-estate platform with property photography, a smart search experience and refined listing pages."
+>
+  <div class="es">
+    <header class="es-nav">
+      <a class="es-logo" href="/work/estate-and-co/">ESTATE <span>&amp; CO.</span></a>
+      <nav class="es-links" aria-label="Estate & Co.">
+        <a href="#buy">Buy</a>
+        <a href="#buy">Rent</a>
+        <a href="#featured">New homes</a>
+        <a href="#agents">Agents</a>
+      </nav>
+      <a class="es-contact" href="#agents">Book a viewing</a>
+    </header>
+
+    <section class="es-hero">
+      <div class="es-hero__inner">
+        <span class="es-eyebrow">Residential · Since the search began</span>
+        <h1>Find a home worth coming back to.</h1>
+        <p>Curated properties, clear information and no pressure — browse at your own pace.</p>
+      </div>
+      <form class="es-search" onsubmit="return false">
+        <label><Icon name="map-pin" size={16} /> Location<input type="text" value="Any area" /></label>
+        <label><Icon name="grid" size={16} /> Type<input type="text" value="House" /></label>
+        <label><Icon name="bed" size={16} /> Beds<input type="text" value="3+" /></label>
+        <label><Icon name="ruler" size={16} /> Price<input type="text" value="Up to $2.5M" /></label>
+        <button type="submit"><Icon name="search" size={16} /> Search</button>
+      </form>
+    </section>
+
+    <section class="es-featured" id="featured">
+      <div class="es-featured__media">
+        <img src="/images/projects/estate-hero.jpg" alt="Featured property exterior" width="1600" height="1000" />
+        <span class="es-badge">Featured</span>
+      </div>
+      <div class="es-featured__card">
+        <span class="es-price">$3,200,000</span>
+        <h2>Villa Sereno</h2>
+        <p>22 Harbour View, Coastal Ridge</p>
+        <div class="es-specs">
+          <span><Icon name="bed" size={16} /> 6 bd</span>
+          <span><Icon name="bath" size={16} /> 5 ba</span>
+          <span><Icon name="ruler" size={16} /> 5,400 sq ft</span>
+        </div>
+        <a class="es-btn" href="#">Arrange a viewing</a>
+      </div>
+    </section>
+
+    <section class="es-list" id="buy">
+      <div class="es-head">
+        <h2>Latest listings</h2>
+        <a class="es-link" href="#">View all homes</a>
+      </div>
+      <div class="es-grid">
+        {listings.map((l) => (
+          <article class="es-card">
+            <div class="es-card__media">
+              <img src={`/images/projects/${l.img}.jpg`} alt={l.name} width="1000" height="700" loading="lazy" />
+              <span class="es-card__price">{l.price}</span>
+            </div>
+            <div class="es-card__body">
+              <h3>{l.name}</h3>
+              <p>{l.addr}</p>
+              <div class="es-specs">
+                <span><Icon name="bed" size={15} /> {l.beds}</span>
+                <span><Icon name="bath" size={15} /> {l.baths}</span>
+                <span><Icon name="ruler" size={15} /> {l.area}</span>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="es-stats" id="agents">
+      <div class="es-stat"><strong>1,200+</strong><span>Homes matched</span></div>
+      <div class="es-stat"><strong>98%</strong><span>Client satisfaction</span></div>
+      <div class="es-stat"><strong>24h</strong><span>Average response</span></div>
+      <div class="es-stat"><strong>15</strong><span>Local specialists</span></div>
+    </section>
+
+    <footer class="es-foot">
+      <span class="es-logo">ESTATE <span>&amp; CO.</span></span>
+      <p>Fictional agency · a self-initiated concept by Harborly</p>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style>
+  .es {
+    --es-navy: #0b1b34;
+    --es-navy-2: #12274a;
+    --es-sand: #c08a5a;
+    --es-paper: #f6f5f1;
+    --es-line: #e3e0d8;
+    background: var(--es-paper);
+    color: var(--es-navy);
+    font-family: var(--font-body);
+  }
+
+  .es-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
+    background: var(--es-navy);
+    color: #eef1f6;
+  }
+
+  .es-logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-size: 1.05rem;
+  }
+
+  .es-logo span {
+    color: var(--es-sand);
+  }
+
+  .es-links {
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.9rem;
+    color: #b9c3d3;
+  }
+
+  .es-links a:hover {
+    color: #fff;
+  }
+
+  .es-contact {
+    border: 1px solid rgba(238, 241, 246, 0.3);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .es-contact:hover {
+    background: var(--es-sand);
+    border-color: var(--es-sand);
+    color: var(--es-navy);
+  }
+
+  .es-hero {
+    background: var(--es-navy);
+    color: #fff;
+    padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem) 0;
+  }
+
+  .es-hero__inner {
+    max-width: 720px;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .es-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--es-sand);
+  }
+
+  .es-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-top: 1rem;
+  }
+
+  .es-hero p {
+    margin-top: 1.1rem;
+    max-width: 44ch;
+    color: #c4cddd;
+    font-size: 1.08rem;
+  }
+
+  .es-search {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    overflow: hidden;
+    transform: translateY(50%);
+    box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.6);
+  }
+
+  .es-search label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fff;
+    color: var(--es-navy);
+    padding: 1rem 1.1rem;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: var(--font-mono);
+    position: relative;
+  }
+
+  .es-search label svg {
+    color: var(--es-sand);
+    flex: none;
+  }
+
+  .es-search input {
+    border: none;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--es-navy);
+    width: 100%;
+    margin-top: 0.15rem;
+  }
+
+  .es-search input:focus {
+    outline: none;
+  }
+
+  .es-search button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--es-sand);
+    color: var(--es-navy);
+    border: none;
+    padding: 1rem 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  .es-featured {
+    position: relative;
+    margin: clamp(4rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem) 0;
+  }
+
+  .es-featured__media {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .es-featured__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .es-badge {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    background: var(--es-sand);
+    color: var(--es-navy);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .es-featured__card {
+    position: absolute;
+    right: clamp(1rem, 5vw, 4rem);
+    bottom: -2rem;
+    width: min(360px, 80%);
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.6rem;
+    box-shadow: 0 40px 70px -40px rgba(11, 27, 52, 0.5);
+  }
+
+  .es-price {
+    color: #9a6a3a;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .es-featured__card h2 {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    margin-top: 0.3rem;
+  }
+
+  .es-featured__card p {
+    color: #6b7280;
+    font-size: 0.92rem;
+    margin-top: 0.3rem;
+  }
+
+  .es-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0;
+    color: #4b5563;
+    font-size: 0.88rem;
+  }
+
+  .es-specs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .es-specs svg {
+    color: var(--es-sand);
+  }
+
+  .es-btn {
+    display: inline-block;
+    background: var(--es-navy);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+  }
+
+  .es-btn:hover {
+    background: var(--es-sand);
+    color: var(--es-navy);
+  }
+
+  .es-list {
+    padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .es-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .es-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+    letter-spacing: -0.03em;
+  }
+
+  .es-link {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    font-size: 0.9rem;
+  }
+
+  .es-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .es-card {
+    background: #fff;
+    border: 1px solid var(--es-line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.4s var(--ease, cubic-bezier(0.22, 1, 0.36, 1)), box-shadow 0.4s;
+  }
+
+  .es-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 30px 60px -40px rgba(11, 27, 52, 0.5);
+  }
+
+  .es-card__media {
+    position: relative;
+    aspect-ratio: 10 / 7;
+    overflow: hidden;
+  }
+
+  .es-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .es-card__price {
+    position: absolute;
+    left: 0.9rem;
+    bottom: 0.9rem;
+    background: var(--es-navy);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .es-card__body {
+    padding: 1.2rem 1.3rem 1.4rem;
+  }
+
+  .es-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .es-card__body p {
+    color: #6b7280;
+    font-size: 0.88rem;
+    margin-top: 0.25rem;
+  }
+
+  .es-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    background: var(--es-line);
+    padding: 0;
+    margin: 0 clamp(1.25rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .es-stat {
+    background: var(--es-navy);
+    color: #fff;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .es-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--es-sand);
+  }
+
+  .es-stat span {
+    font-size: 0.85rem;
+    color: #b9c3d3;
+  }
+
+  .es-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.8rem clamp(1.25rem, 5vw, 4rem);
+    background: var(--es-navy);
+    color: #b9c3d3;
+    font-size: 0.82rem;
+  }
+
+  .es-foot .es-logo {
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .es-links {
+      display: none;
+    }
+    .es-search {
+      grid-template-columns: 1fr 1fr;
+    }
+    .es-search button {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+    .es-featured__card {
+      position: static;
+      width: auto;
+      margin-top: 1rem;
+      box-shadow: none;
+    }
+    .es-grid {
+      grid-template-columns: 1fr;
+      max-width: 460px;
+    }
+    .es-stats {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

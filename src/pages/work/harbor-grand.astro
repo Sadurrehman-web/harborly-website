@@ -1,0 +1,472 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+---
+<DemoLayout
+  title="Harbor Grand — Luxury hotel"
+  description="A concept luxury-hotel website: serene photography, an elegant room presentation and a calm booking flow."
+>
+  <div class="hg">
+    <header class="hg-nav">
+      <a class="hg-logo" href="/work/harbor-grand/">HARBOR<span>GRAND</span></a>
+      <nav class="hg-links" aria-label="Harbor Grand">
+        <a href="#rooms">Rooms</a>
+        <a href="#dining">Dining</a>
+        <a href="#spa">Spa</a>
+        <a href="#experiences">Experiences</a>
+      </nav>
+      <a class="hg-book" href="#booking">Book a stay</a>
+    </header>
+
+    <section class="hg-hero">
+      <img src="/images/projects/hotel-hero.jpg" alt="A warmly lit suite at Harbor Grand" width="1600" height="1000" />
+      <div class="hg-hero__veil"></div>
+      <div class="hg-hero__inner">
+        <span class="hg-eyebrow">Seaside luxury · By the harbour</span>
+        <h1>A quieter kind of luxury.</h1>
+        <p>Rooms, suites and residences above the water — made for slow mornings and long evenings.</p>
+        <a class="hg-cta" href="#booking">Reserve your stay</a>
+      </div>
+    </section>
+
+    <form class="hg-booking" id="booking" onsubmit="return false">
+      <label>Check in<strong>Fri, 12 June</strong></label>
+      <label>Check out<strong>Sun, 14 June</strong></label>
+      <label>Guests<strong>2 adults</strong></label>
+      <label>Rooms<strong>1 suite</strong></label>
+      <button type="submit">Check availability</button>
+    </form>
+
+    <section class="hg-rooms" id="rooms">
+      <div class="hg-head">
+        <span class="hg-tag">Stay</span>
+        <h2>Rooms &amp; suites</h2>
+        <p>Three ways to wake up to the water. Each room is finished in calm, natural materials.</p>
+      </div>
+      <div class="hg-rooms__grid">
+        <article class="hg-room">
+          <div class="hg-room__media">
+            <img src="/images/projects/hotel-suite.jpg" alt="The Harbor Suite" width="900" height="1150" loading="lazy" />
+            <span class="hg-room__tag">Most loved</span>
+          </div>
+          <div class="hg-room__body">
+            <div>
+              <h3>The Harbor Suite</h3>
+              <p>65 m² · harbour view · king bed</p>
+            </div>
+            <span class="hg-room__price">$420<small>/night</small></span>
+          </div>
+        </article>
+
+        <article class="hg-room">
+          <div class="hg-room__media">
+            <img src="/images/projects/hotel-room.jpg" alt="The Garden Room" width="900" height="1150" loading="lazy" />
+          </div>
+          <div class="hg-room__body">
+            <div>
+              <h3>The Garden Room</h3>
+              <p>42 m² · courtyard view · queen bed</p>
+            </div>
+            <span class="hg-room__price">$280<small>/night</small></span>
+          </div>
+        </article>
+
+        <article class="hg-room">
+          <div class="hg-room__media">
+            <img src="/images/projects/hotel-pool.jpg" alt="The Terrace Pool room" width="1200" height="800" loading="lazy" />
+          </div>
+          <div class="hg-room__body">
+            <div>
+              <h3>Terrace &amp; Pool</h3>
+              <p>Private terrace · pool access</p>
+            </div>
+            <span class="hg-room__price">$360<small>/night</small></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="hg-split" id="experiences">
+      <div class="hg-split__media">
+        <img src="/images/projects/hotel-pool.jpg" alt="The pool terrace at dusk" width="1200" height="800" loading="lazy" />
+      </div>
+      <div class="hg-split__copy">
+        <span class="hg-tag">Experiences</span>
+        <h2>Days that drift, evenings that linger.</h2>
+        <p>
+          Breakfast on the terrace, a long afternoon by the pool, a table by the window at
+          dusk. Harbor Grand is arranged around doing very little, very well.
+        </p>
+        <ul class="hg-list">
+          <li>Sea-view infinity pool &amp; spa</li>
+          <li>Two restaurants and a harbour bar</li>
+          <li>Private sailing and coastal walks</li>
+        </ul>
+        <a class="hg-cta hg-cta--dark" href="#booking">Plan your stay</a>
+      </div>
+    </section>
+
+    <footer class="hg-foot">
+      <span class="hg-logo">HARBOR<span>GRAND</span></span>
+      <p>Fictional hotel · a self-initiated concept by Harborly</p>
+    </footer>
+  </div>
+</DemoLayout>
+
+<style>
+  .hg {
+    --hg-dark: #17110c;
+    --hg-dark-2: #1e1710;
+    --hg-cream: #f3e9da;
+    --hg-gold: #c9a24b;
+    --hg-muted: #b7a894;
+    background: var(--hg-cream);
+    color: var(--hg-dark);
+    font-family: var(--font-body);
+  }
+
+  .hg-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.1rem clamp(1.25rem, 5vw, 4rem);
+    background: var(--hg-dark);
+    color: var(--hg-cream);
+  }
+
+  .hg-logo {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    letter-spacing: 0.16em;
+  }
+
+  .hg-logo span {
+    color: var(--hg-gold);
+  }
+
+  .hg-links {
+    display: flex;
+    gap: 1.4rem;
+    font-size: 0.9rem;
+    color: #d9ccb8;
+  }
+
+  .hg-links a:hover {
+    color: var(--hg-gold);
+  }
+
+  .hg-book {
+    border: 1px solid var(--hg-gold);
+    color: var(--hg-gold);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.85rem;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .hg-book:hover {
+    background: var(--hg-gold);
+    color: var(--hg-dark);
+  }
+
+  .hg-hero {
+    position: relative;
+    min-height: 74vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hg-hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hg-hero__veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(23, 17, 12, 0.82), rgba(23, 17, 12, 0.25) 60%, transparent);
+  }
+
+  .hg-hero__inner {
+    position: relative;
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+    max-width: 720px;
+    color: var(--hg-cream);
+  }
+
+  .hg-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--hg-gold);
+  }
+
+  .hg-hero h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7vw, 5.4rem);
+    line-height: 0.98;
+    margin-top: 1rem;
+  }
+
+  .hg-hero p {
+    margin: 1.1rem 0 1.8rem;
+    max-width: 42ch;
+    color: #e6dac6;
+    font-size: 1.1rem;
+  }
+
+  .hg-cta {
+    display: inline-block;
+    background: var(--hg-gold);
+    color: var(--hg-dark);
+    border-radius: 999px;
+    padding: 0.85rem 1.6rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: transform 0.3s, filter 0.3s;
+  }
+
+  .hg-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  .hg-cta--dark {
+    background: var(--hg-dark);
+    color: var(--hg-cream);
+  }
+
+  .hg-booking {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 1px;
+    background: #d9cbb2;
+    border-top: 1px solid #d9cbb2;
+  }
+
+  .hg-booking label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1.1rem 1.4rem;
+    background: var(--hg-dark);
+    color: var(--hg-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+
+  .hg-booking strong {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--hg-cream);
+    font-weight: 500;
+  }
+
+  .hg-booking button {
+    padding: 1.1rem 1.6rem;
+    background: var(--hg-gold);
+    color: var(--hg-dark);
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  .hg-rooms,
+  .hg-split {
+    padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .hg-head {
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hg-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6f5a2e;
+  }
+
+  .hg-head h2,
+  .hg-split h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    margin-top: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hg-head p,
+  .hg-split p {
+    margin-top: 0.9rem;
+    color: #6b5f4f;
+    max-width: 52ch;
+  }
+
+  .hg-rooms__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .hg-room {
+    background: #fff;
+    border: 1px solid #e4d8c3;
+    overflow: hidden;
+  }
+
+  .hg-room__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .hg-room__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .hg-room:hover .hg-room__media img {
+    transform: scale(1.05);
+  }
+
+  .hg-room__tag {
+    position: absolute;
+    top: 0.9rem;
+    left: 0.9rem;
+    background: var(--hg-gold);
+    color: var(--hg-dark);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+  }
+
+  .hg-room__body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.3rem;
+  }
+
+  .hg-room h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.3rem;
+  }
+
+  .hg-room p {
+    margin-top: 0.3rem;
+    color: #7a6d5b;
+    font-size: 0.85rem;
+  }
+
+  .hg-room__price {
+    font-size: 1.15rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .hg-room__price small {
+    font-weight: 400;
+    font-size: 0.7rem;
+    color: #6f6455;
+  }
+
+  .hg-split {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+    background: var(--hg-dark-2);
+    color: var(--hg-cream);
+  }
+
+  .hg-split__media img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .hg-split p {
+    color: #d9ccb8;
+  }
+
+  .hg-split .hg-tag {
+    color: #d8bd85;
+  }
+
+  .hg-list {
+    margin: 1.5rem 0;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .hg-list li {
+    padding-left: 1.4rem;
+    position: relative;
+    color: #e6dac6;
+  }
+
+  .hg-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--hg-gold);
+  }
+
+  .hg-foot {
+    background: var(--hg-dark);
+    color: var(--hg-muted);
+    padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hg-foot p {
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 860px) {
+    .hg-links {
+      display: none;
+    }
+    .hg-rooms__grid {
+      grid-template-columns: 1fr;
+      max-width: 460px;
+    }
+    .hg-split {
+      grid-template-columns: 1fr;
+    }
+    .hg-booking {
+      grid-template-columns: 1fr 1fr;
+    }
+    .hg-booking button {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

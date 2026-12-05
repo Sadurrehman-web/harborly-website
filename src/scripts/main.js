@@ -159,8 +159,10 @@
     email: (value) =>
       /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim()) ||
       'Please enter a valid email address.',
-    subject: (value) =>
-      value.trim() !== '' || 'Please choose a subject.',
+    projectType: (value) =>
+      value.trim() !== '' || 'Please choose a project type.',
+    budget: (value) =>
+      value.trim() !== '' || 'Please choose a budget range.',
     message: (value) =>
       value.trim().length >= 20 ||
       'Please add a little more detail (at least 20 characters).',
@@ -222,14 +224,16 @@
     const data = new FormData(form);
     const name = String(data.get('name') || '').trim();
     const from = String(data.get('email') || '').trim();
-    const subject = String(data.get('subject') || '').trim();
+    const projectType = String(data.get('projectType') || '').trim();
+    const budget = String(data.get('budget') || '').trim();
     const message = String(data.get('message') || '').trim();
 
-    const mailSubject = `New enquiry — ${subject}`;
+    const mailSubject = `New enquiry — ${projectType}`;
     const mailBody = [
       `Name: ${name}`,
       `Email: ${from}`,
-      `Subject: ${subject}`,
+      `Project type: ${projectType}`,
+      `Budget range: ${budget}`,
       '',
       message,
     ].join('\n');

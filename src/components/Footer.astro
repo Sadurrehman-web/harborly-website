@@ -13,8 +13,8 @@ const year = new Date().getFullYear();
           <Logo />
         </a>
         <p>
-          An independent digital development studio designing and building websites, storefronts
-          and web applications for ambitious businesses.
+          An independent digital design and development studio crafting websites, storefronts
+          and web applications for brands that want to stand out.
         </p>
       </div>
 
@@ -37,20 +37,21 @@ const year = new Date().getFullYear();
       </div>
 
       <div class="foot-col">
-        <h2>Contact</h2>
+        <h2>Studio</h2>
         <ul>
+          <li><a href="/work/">Selected work</a></li>
+          <li><a href="/contact/">Start a project</a></li>
           {site.email && site.emailVerified && (
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           )}
-          <li><a href="/contact/">Start a project</a></li>
-          <li class="foot-note">Remote — worldwide</li>
+          <li class="muted">Remote — worldwide</li>
         </ul>
       </div>
     </div>
 
     <div class="foot-bottom">
       <span>© {year} {site.name}. All rights reserved.</span>
-      <span>Independent studio <span class="dot">●</span> Made with care</span>
+      <span>Portfolio site <span class="dot">●</span> Projects shown are self-initiated concepts</span>
     </div>
   </div>
 </footer>

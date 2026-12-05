@@ -3,9 +3,9 @@
 
 export const site = {
   name: 'Harborly',
-  tagline: 'Digital products, built to endure.',
+  tagline: 'Digital experiences, built to make an impact.',
   description:
-    'Harborly is an independent digital development studio that designs and builds websites, storefronts and web applications for ambitious businesses worldwide.',
+    'Harborly is an independent digital design and development studio crafting websites, storefronts and web applications for brands that want to stand out.',
   // Single source of truth for the studio inbox.
   // Leave `email` empty until a real inbox exists, and only set
   // `emailVerified: true` once it has been configured and tested.
@@ -22,18 +22,19 @@ export const nav = [
   { label: 'Home', href: '/', key: 'home' },
   { label: 'About', href: '/about/', key: 'about' },
   { label: 'Services', href: '/services/', key: 'services' },
+  { label: 'Work', href: '/work/', key: 'work' },
   { label: 'Contact', href: '/contact/', key: 'contact' },
 ];
 
 export const capabilities = [
   'Web design',
-  'Development',
+  'Front-end development',
   'E-commerce',
   'Web applications',
   'Redesign',
   'Maintenance',
-  'Product strategy',
   'Design systems',
+  'Art direction',
 ];
 
 export const services = [
@@ -48,7 +49,7 @@ export const services = [
       'We design websites around the way real people read, decide and move. That means clear hierarchy, confident typography and layouts that hold together on every screen.',
       'Every project begins with structure, not decoration. Wireframes settle the argument early, then art direction gives it character — so the finished site feels inevitable rather than assembled.',
     ],
-    deliverables: ['Art direction', 'UI & page design', 'Responsive system', 'Interactive prototype'],
+    deliverables: ['Visual direction', 'UI & page design', 'Responsive system', 'Interactive prototype'],
     goodFor: 'New brands, relaunches, marketing sites',
     icon: 'layout',
   },
@@ -129,86 +130,115 @@ export const services = [
   },
 ];
 
+// Self-initiated concept projects. These are not client commissions.
 export const projects = [
   {
-    name: 'Aperture',
-    category: 'E-commerce',
-    year: '2026',
-    label: 'Concept project',
-    summary: 'A concept fashion storefront built for calm browsing and confident checkout.',
-    image: '/images/work-aperture.svg',
-    alt: 'Abstract composition of concentric arches in terracotta and sand',
-    wide: true,
-  },
-  {
-    name: 'Northline',
-    category: 'SaaS',
+    slug: 'harbor-grand',
+    name: 'Harbor Grand',
+    industry: 'Luxury hotel',
     year: '2025',
-    label: 'Concept project',
-    summary: 'A concept product site that explains a complex analytics platform in one scroll.',
-    image: '/images/work-northline.svg',
-    alt: 'Abstract diagonal grid with a rising line in ink and sage',
+    summary:
+      'A luxury hotel website pairing serene photography with a calm, frictionless booking flow.',
+    tags: ['Hospitality', 'Design & build', 'Booking flow'],
+    accent: '#c9a24b',
+    image: '/images/projects/hotel-hero.jpg',
+    imageAlt: 'A warmly lit hotel suite with a neatly made bed',
+    preview: '/images/previews/harbor-grand.jpg',
   },
   {
-    name: 'Sable & Co.',
-    category: 'Brand & web',
+    slug: 'maison-mode',
+    name: 'Maison Mode',
+    industry: 'Fashion e-commerce',
     year: '2025',
-    label: 'Concept project',
-    summary: 'A concept editorial identity and website for a design-led studio.',
-    image: '/images/work-sable.svg',
-    alt: 'Typographic composition of interlocking letterforms in ink and bone',
+    summary:
+      'An editorial fashion storefront built around the collection — quiet, confident and easy to shop.',
+    tags: ['E-commerce', 'Art direction', 'Front-end'],
+    accent: '#e7c9d4',
+    image: '/images/projects/fashion-hero.jpg',
+    imageAlt: 'A monochrome fashion editorial portrait',
+    preview: '/images/previews/maison-mode.jpg',
   },
   {
-    name: 'Meridian',
-    category: 'Web application',
-    year: '2026',
-    label: 'Concept project',
-    summary: 'A concept dashboard that turns dense data into clear decisions.',
-    image: '/images/work-meridian.svg',
-    alt: 'Abstract dashboard tiles and a flowing wave in deep teal',
-    wide: true,
+    slug: 'estate-and-co',
+    name: 'Estate & Co.',
+    industry: 'Real estate',
+    year: '2025',
+    summary:
+      'A property platform that makes searching, comparing and shortlisting homes feel considered.',
+    tags: ['Real estate', 'Search UX', 'Platform'],
+    accent: '#6685ff',
+    image: '/images/projects/estate-hero.jpg',
+    imageAlt: 'A modern villa with a swimming pool at dusk',
+    preview: '/images/previews/estate-and-co.jpg',
+  },
+  {
+    slug: 'savor-house',
+    name: 'Savor House',
+    industry: 'Restaurant',
+    year: '2025',
+    summary:
+      'A restaurant site where the menu, the mood and the reservation all do their part.',
+    tags: ['Restaurant', 'Brand & web', 'Reservations'],
+    accent: '#b4552d',
+    image: '/images/projects/savor-hero.jpg',
+    imageAlt: 'A candlelit restaurant table set for dinner',
+    preview: '/images/previews/savor-house.jpg',
   },
 ];
 
 export const why = [
   {
-    title: 'Personal attention, start to finish',
-    body: 'The person who designs your project is the person who builds it. No layers, no dilution — just accountable craft.',
+    title: 'Thoughtful design',
+    body: 'Every layout earns its place. We design around real content and real goals, not decoration for its own sake.',
+    icon: 'compass',
   },
   {
-    title: 'Direct collaboration',
-    body: 'You talk to the person doing the work, not an intermediary. Decisions are quick, feedback is honest and nothing gets lost in translation.',
+    title: 'Responsive development',
+    body: 'Built to feel right on every screen — from a small phone to a widescreen — without awkward compromises.',
+    icon: 'layers',
   },
   {
-    title: 'Performance as a feature',
-    body: 'Speed, accessibility and resilience are considered from the beginning, so the site is built to perform as well as it looks.',
+    title: 'Attention to detail',
+    body: 'Spacing, rhythm, motion and the weight of a line. The small decisions are what separate considered work from assembled work.',
+    icon: 'spark',
   },
   {
-    title: 'You own the work',
-    body: 'Clean, documented code and no lock-in. When the project is handed over, you are in control of your own product.',
+    title: 'Direct communication',
+    body: 'You talk to the person doing the work. Decisions are quick, feedback is honest and nothing gets lost in translation.',
+    icon: 'mail',
+  },
+  {
+    title: 'Clean implementation',
+    body: 'Semantic markup, tidy CSS and lean JavaScript — a codebase that stays a pleasure to work with after launch.',
+    icon: 'code',
+  },
+  {
+    title: 'User-focused experiences',
+    body: 'Clarity over cleverness. If a visitor has to work to understand you, the design has not finished its job.',
+    icon: 'heart',
   },
 ];
 
 export const process = [
   {
     step: '01',
-    title: 'Discover',
-    body: 'We ask the right questions — about your goals, your audience and what success actually looks like — and turn the answers into a clear brief.',
+    title: 'Discovery',
+    body: 'Understanding the project and its goals — the audience, the content, and what success actually looks like.',
   },
   {
     step: '02',
-    title: 'Direction',
-    body: 'Structure first, then character. We settle the layout and content, then build a visual direction that gives the brand a distinct point of view.',
+    title: 'Design',
+    body: 'Planning and creating the visual experience: structure first, then art direction that gives the brand a distinct point of view.',
   },
   {
     step: '03',
-    title: 'Build',
-    body: 'We engineer the site with clean, semantic code — responsive, accessible and fast — and test it properly across devices and browsers.',
+    title: 'Development',
+    body: 'Building the website and its functionality with clean, accessible, performance-minded code.',
   },
   {
     step: '04',
-    title: 'Launch & handover',
-    body: 'We ship carefully, check everything in the live environment, and hand over clean code and documentation. Ongoing care can be arranged separately.',
+    title: 'Delivery',
+    body: 'Testing, refinement and handover — checked across real devices and browsers before it goes live.',
   },
 ];
 

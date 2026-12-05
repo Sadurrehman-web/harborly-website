@@ -1,8 +1,105 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHead from '../components/SectionHead.astro';
 import Icon from '../components/Icon.astro';
-import { services, process } from '../data/site.js';
+import { services } from '../data/site.js';
+
+const related = {
+  'website-design': 'harbor-grand',
+  'website-development': 'estate-and-co',
+  'ecommerce-development': 'maison-mode',
+  'custom-web-applications': 'estate-and-co',
+  'website-redesign': 'harbor-grand',
+  'website-maintenance': 'savor-house',
+};
+
+const visuals = {
+  'website-design': `
+    <div class="sv__bar"><i></i><i></i><i></i><span>design</span></div>
+    <div class="sv-rows">
+      <div class="sv-line bright" style="width:72%;height:15px"></div>
+      <div class="sv-line dim" style="width:46%"></div>
+      <div class="sv-grid2" style="margin-top:.35rem">
+        <div class="sv-block" style="height:94px"></div>
+        <div class="sv-img" style="height:94px"></div>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:.3rem">
+        <span class="sv-chip">Get started</span><span class="sv-chip ghost">Learn more</span>
+      </div>
+    </div>`,
+
+  'website-development': `
+    <div class="sv__bar"><i></i><i></i><i></i><span>build</span></div>
+    <pre class="sv-mono" style="margin:0;line-height:1.9;white-space:pre-wrap">
+<span class="sv-accent">&lt;section</span> class=<span class="sv-accent">"hero"</span><span class="sv-accent">&gt;</span>
+  <span class="sv-accent">&lt;h1&gt;</span>Semantic, fast<span class="sv-accent">&lt;/h1&gt;</span>
+  <span class="sv-accent">&lt;p&gt;</span>Accessible by default.<span class="sv-accent">&lt;/p&gt;</span>
+<span class="sv-accent">&lt;/section&gt;</span></pre>
+    <div class="sv-dotline" style="margin-top:1rem"><b></b> 100 / Lighthouse performance</div>`,
+
+  'ecommerce-development': `
+    <div class="sv__bar"><i></i><i></i><i></i><span>storefront</span></div>
+    <div class="sv-grid2">
+      <div class="sv-block">
+        <div class="sv-img" style="height:66px;border-radius:10px 10px 0 0"></div>
+        <div style="padding:.6rem .7rem">
+          <div class="sv-line" style="width:70%"></div>
+          <div class="sv-line dim" style="width:40%;margin-top:.45rem"></div>
+        </div>
+      </div>
+      <div class="sv-block">
+        <div class="sv-img" style="height:66px;border-radius:10px 10px 0 0;background:linear-gradient(135deg,rgba(245,243,238,.22),rgba(245,243,238,.04))"></div>
+        <div style="padding:.6rem .7rem">
+          <div class="sv-line" style="width:55%"></div>
+          <div class="sv-line dim" style="width:34%;margin-top:.45rem"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.9rem">
+      <span class="sv-mono">Subtotal</span><span class="sv-chip">Checkout</span>
+    </div>`,
+
+  'custom-web-applications': `
+    <div class="sv__bar"><i></i><i></i><i></i><span>workspace</span></div>
+    <div class="sv-grid3" style="margin-bottom:.9rem">
+      <div class="sv-block" style="padding:.6rem .7rem"><div class="sv-mono">Active</div><div class="sv-line bright" style="width:56%;margin-top:.45rem;height:14px"></div></div>
+      <div class="sv-block" style="padding:.6rem .7rem"><div class="sv-mono">Queue</div><div class="sv-line bright" style="width:40%;margin-top:.45rem;height:14px"></div></div>
+      <div class="sv-block" style="padding:.6rem .7rem;background:rgba(102,133,255,.14);border-color:rgba(102,133,255,.4)"><div class="sv-mono sv-accent">Alerts</div><div class="sv-line bright" style="width:48%;margin-top:.45rem;height:14px"></div></div>
+    </div>
+    <div class="sv-bars">
+      <span style="height:38%"></span><span style="height:62%"></span>
+      <span style="height:48%"></span><span style="height:80%"></span>
+      <span class="hot" style="height:96%"></span><span style="height:58%"></span>
+      <span style="height:72%"></span>
+    </div>`,
+
+  'website-redesign': `
+    <div class="sv__bar"><i></i><i></i><i></i><span>redesign</span></div>
+    <div class="sv-split">
+      <div class="before">
+        <div class="sv-line dim" style="width:60%"></div>
+        <div class="sv-line dim" style="width:90%;margin-top:.6rem"></div>
+        <div class="sv-line dim" style="width:75%;margin-top:.4rem"></div>
+        <div class="sv-mono" style="margin-top:1rem">Before</div>
+      </div>
+      <div class="after">
+        <div class="sv-line bright" style="width:70%;height:12px"></div>
+        <div class="sv-line" style="width:92%;margin-top:.6rem"></div>
+        <div class="sv-img" style="height:44px;margin-top:.55rem"></div>
+        <div class="sv-mono sv-accent" style="margin-top:.6rem">After</div>
+      </div>
+    </div>`,
+
+  'website-maintenance': `
+    <div class="sv__bar"><i></i><i></i><i></i><span>status</span></div>
+    <div class="sv-rows">
+      <div class="sv-dotline"><b></b> Performance — 98 / 100</div>
+      <div class="sv-dotline"><b></b> Accessibility — passing</div>
+      <div class="sv-dotline"><b></b> Security — dependencies current</div>
+      <div class="sv-dotline"><b style="background:#7f9a88"></b> Backups — daily</div>
+    </div>
+    <div class="sv-line dim" style="width:100%;margin-top:1rem"></div>
+    <div class="sv-line dim" style="width:70%;margin-top:.5rem"></div>`,
+};
 ---
 <BaseLayout
   title="Services"
@@ -13,7 +110,7 @@ import { services, process } from '../data/site.js';
       <div class="breadcrumbs" data-reveal><a href="/">Home</a> / Services</div>
       <span class="eyebrow" data-reveal>Services</span>
       <h1 data-reveal style="--d: 60ms">
-        Capabilities, <span class="serif">end to end.</span>
+        Everything your next <span class="serif">website needs.</span>
       </h1>
       <p class="lede" data-reveal style="--d: 120ms">
         Design, engineering and care for the whole life of a digital product. Start with one
@@ -25,36 +122,27 @@ import { services, process } from '../data/site.js';
           <a href={`#${s.slug}`}>{s.title}</a>
         ))}
       </div>
-
-      <p class="scope-note" data-reveal style="--d: 240ms">
-        Every engagement is scoped individually. CMS integrations, payment gateways, API
-        integrations, performance monitoring and ongoing maintenance are confirmed in the
-        proposal — never assumed by default.
-      </p>
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="section">
     <div class="container">
       {services.map((s) => (
-        <article class="service" id={s.slug} data-reveal>
+        <article class="service" id={s.slug}>
           <div class="service-head">
-            <span class="svc-icon"><Icon name={s.icon} size={26} /></span>
-            <div>
-              <span class="num">Service {s.index}</span>
-              <h2>{s.title}</h2>
-            </div>
+            <span class="num">{s.index}</span>
+            <h2>{s.title}</h2>
+            <p class="service-tagline">{s.tagline}</p>
           </div>
 
           <div class="service-body">
-            <p class="service-tagline">{s.tagline}</p>
-            {s.body.map((paragraph) => <p>{paragraph}</p>)}
+            {s.body.map((para, i) => <p data-reveal style={`--d: ${i * 50}ms`}>{para}</p>)}
 
-            <div class="service-meta">
+            <div class="service-meta" data-reveal>
               <div>
-                <h3>Typical scope</h3>
+                <h3>Key capabilities</h3>
                 <ul class="deliverables">
-                  {s.deliverables.map((item) => <li>{item}</li>)}
+                  {s.deliverables.map((d) => <li>{d}</li>)}
                 </ul>
               </div>
               <div>
@@ -63,33 +151,29 @@ import { services, process } from '../data/site.js';
               </div>
             </div>
 
-            <a class="link" href="/contact/">
-              Discuss this service
-              <Icon name="arrow" size={16} />
-            </a>
+            <div class="service-visual" data-reveal>
+              <div class="sv">
+                <Fragment set:html={visuals[s.slug]} />
+              </div>
+            </div>
+
+            <div class="page-actions" data-reveal>
+              <a class="btn" href="/contact/">Start a Project <Icon name="arrow" size={16} /></a>
+              <a class="link" href={`/work/${related[s.slug]}/`}>
+                See related concept work
+                <Icon name="arrow" size={16} />
+              </a>
+            </div>
           </div>
         </article>
       ))}
-    </div>
-  </section>
 
-  <section class="section section--paper2">
-    <div class="container">
-      <SectionHead
-        eyebrow="How we work"
-        title={'A clear process, <span class="serif">without the theatre.</span>'}
-        text="Four stages, each with a clear outcome — so you can see where the project is and what happens next."
-      />
-
-      <div class="process-grid">
-        {process.map((step, i) => (
-          <div class="step" data-reveal style={`--d: ${i * 70}ms`}>
-            <span class="num">{step.step}</span>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
-          </div>
-        ))}
-      </div>
+      <p class="scope-note">
+        Exact scope — including CMS integrations, payment gateways, third-party APIs,
+        performance monitoring and ongoing maintenance — is confirmed in a written proposal
+        for each project. Nothing above is assumed by default, and we will always tell you
+        plainly what is and is not included.
+      </p>
     </div>
   </section>
 
@@ -99,16 +183,11 @@ import { services, process } from '../data/site.js';
         <div>
           <h2 data-reveal>Not sure where to start?</h2>
           <p data-reveal style="--d: 80ms">
-            Tell us what you are trying to achieve. We will help you work out the right scope
-            — even if that means starting smaller than you expected.
+            Tell us what you are building and we&rsquo;ll suggest the right scope.
           </p>
         </div>
         <div class="cta-actions" data-reveal style="--d: 140ms">
-          <a class="btn btn--light" href="/contact/">
-            Start a conversation
-            <Icon name="arrow" size={16} />
-          </a>
-          <a class="btn btn--ghost" href="/about/">Read about the studio</a>
+          <a class="btn" href="/contact/">Start a Project <Icon name="arrow" size={16} /></a>
         </div>
       </div>
     </div>

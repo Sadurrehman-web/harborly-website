@@ -1,103 +1,166 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroArt from '../components/HeroArt.astro';
-import SectionHead from '../components/SectionHead.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import Icon from '../components/Icon.astro';
 import { capabilities, services, projects, why, process } from '../data/site.js';
 
 const marquee = [...capabilities, ...capabilities];
+const domain = (p) => `${p.slug.replace(/-/g, '')}.com`;
 ---
 <BaseLayout>
-  <!-- HERO -->
+  <!-- A · HERO -->
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">
       <div class="grid"></div>
       <div class="glow"></div>
-      <div class="ghost">Harborly</div>
     </div>
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow" data-reveal>Independent development studio</span>
+          <span class="eyebrow" data-reveal>Independent design &amp; development studio</span>
           <h1 class="hero-title" data-reveal style="--d: 60ms">
-            Digital products,<br />
-            built to <span class="serif">endure.</span>
+            Digital experiences.
+            <span class="muted-line">Built to make an impact.</span>
           </h1>
           <p class="hero-lede" data-reveal style="--d: 120ms">
-            Harborly designs and builds websites, storefronts and web applications for
-            ambitious businesses — considered work, engineered to last.
+            We design and develop thoughtful digital experiences that help businesses stand
+            out, connect with customers, and grow.
           </p>
           <div class="hero-actions" data-reveal style="--d: 180ms">
-            <a class="btn" href="/contact/">
-              Start a project
+            <a class="btn" href="/work/">
+              Explore Our Work
               <Icon name="arrow" size={16} />
             </a>
-            <a class="btn btn--ghost" href="/services/">Explore services</a>
+            <a class="btn btn--ghost" href="/contact/">Start a Project</a>
           </div>
-          <dl class="hero-meta" data-reveal style="--d: 240ms">
-            <div>
-              <dt>Focus</dt>
-              <dd>Design &amp; engineering</dd>
-            </div>
-            <div>
-              <dt>Working</dt>
-              <dd>Worldwide, remotely</dd>
-            </div>
-            <div>
-              <dt>Approach</dt>
-              <dd>Direct, end to end</dd>
-            </div>
-          </dl>
+          <div class="hero-meta" data-reveal style="--d: 240ms">
+            <span class="item"><Icon name="layout" size={16} /> Web design</span>
+            <span class="item"><Icon name="code" size={16} /> Development</span>
+            <span class="item"><Icon name="cart" size={16} /> E-commerce</span>
+          </div>
         </div>
 
-        <div class="hero-visual">
-          <HeroArt />
+        <div class="hero-visual" data-reveal style="--d: 160ms">
+          <div class="hero-stack">
+            <div class="browser browser--main">
+              <div class="browser__bar">
+                <div class="browser__dots"><i></i><i></i><i></i></div>
+                <span class="browser__url">harborgrand.com</span>
+              </div>
+              <div class="browser__view">
+                <img
+                  src="/images/projects/hotel-hero.jpg"
+                  alt="Preview of the Harbor Grand luxury hotel website concept"
+                  width="1600"
+                  height="1000"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="browser browser--float">
+              <div class="browser__bar">
+                <div class="browser__dots"><i></i><i></i><i></i></div>
+                <span class="browser__url">maisonmode.com</span>
+              </div>
+              <div class="browser__view">
+                <img
+                  src="/images/projects/fashion-hero.jpg"
+                  alt="Preview of the Maison Mode fashion storefront concept"
+                  width="1500"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div class="hero-chip">
+              <Icon name="spark" size={18} />
+              Design &amp; development, in one studio
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CAPABILITY MARQUEE -->
+  <!-- capability marquee -->
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
       {marquee.map((item) => <span>{item}</span>)}
     </div>
   </div>
 
-  <!-- INTRO -->
+  <!-- B · SELECTED WORK -->
   <section class="section">
     <div class="container">
-      <div class="intro-grid">
-        <div>
-          <span class="eyebrow" data-reveal>What we do</span>
-          <h2 class="statement" data-reveal style="--d: 60ms">
-            A studio for businesses that care how the details feel.
-          </h2>
-        </div>
-        <div class="intro-cols" data-reveal style="--d: 120ms">
-          <p>
-            Harborly is an independent digital development studio. We build for founders and
-            businesses who want more than a template — a digital presence with a clear point of
-            view and a solid foundation underneath.
-          </p>
-          <p>
-            Every project is handled directly, from first conversation to launch. No layers,
-            no middlemen, no work that looks good but quietly falls apart.
-          </p>
-        </div>
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>Selected work</span>
+        <h2 data-reveal style="--d: 60ms">
+          Concept projects, <span class="serif">built to show what&rsquo;s possible.</span>
+        </h2>
+        <p data-reveal style="--d: 120ms">
+          Four website concepts across hospitality, fashion, property and food — each with its
+          own identity, and each a real, working demo you can open.
+        </p>
       </div>
+
+      <div class="work-grid">
+        {projects.map((p, i) => (
+          <a class="work-card" href={`/work/${p.slug}/`} data-reveal style={`--d: ${i * 70}ms`}>
+            <div class="browser">
+              <div class="browser__bar">
+                <div class="browser__dots"><i></i><i></i><i></i></div>
+                <span class="browser__url">{domain(p)}</span>
+              </div>
+              <div class="browser__view">
+                <img
+                  src={p.preview}
+                  alt={`${p.name} — ${p.industry} website concept preview`}
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="work-card__overlay">
+                  <span class="view-pill">
+                    View case study
+                    <Icon name="arrow-up-right" size={15} />
+                  </span>
+                </span>
+              </div>
+            </div>
+            <div class="work-card__meta">
+              <div>
+                <h3>{p.name}</h3>
+                <p>{p.summary}</p>
+              </div>
+              <span class="work-card__industry">{p.industry}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <p class="work-note" data-reveal>
+        Self-initiated concept projects, not client commissions. Each one is a real, working
+        demo page.
+      </p>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section class="section section--tight">
+  <!-- C · SERVICES -->
+  <section class="section section--dark">
     <div class="container">
-      <SectionHead
-        eyebrow="Capabilities"
-        title={'Six ways we help you <span class="serif">ship better work.</span>'}
-        text="From the first sketch to the day after launch — design, engineering and care for the whole life of a digital product."
-      />
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>Services</span>
+        <h2 data-reveal style="--d: 60ms">
+          Everything you need to <span class="serif">launch and grow.</span>
+        </h2>
+        <p data-reveal style="--d: 120ms">
+          Six things we do well — offered end to end, or picked up wherever your project
+          needs them.
+        </p>
+      </div>
 
       <div class="svc-list">
         {services.map((s) => (
@@ -105,116 +168,83 @@ const marquee = [...capabilities, ...capabilities];
             <span class="num">{s.index}</span>
             <span class="svc-ico" aria-hidden="true"><Icon name={s.icon} size={21} /></span>
             <h3>{s.title}</h3>
-            <p>{s.tagline}</p>
+            <span class="tag">{s.tagline}</span>
             <span class="go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
           </a>
         ))}
       </div>
 
       <div class="page-actions">
-        <a class="link" href="/services/">
-          Explore all services
-          <Icon name="arrow" size={16} />
-        </a>
+        <a class="link" href="/services/">Explore all services <Icon name="arrow" size={16} /></a>
       </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section class="section section--dark">
-    <div class="container">
-      <SectionHead
-        eyebrow="Concept work"
-        title={'A look at how we <span class="serif">think.</span>'}
-        text="Self-initiated studies in structure, identity and craft — a sense of how we approach the work."
-      />
-
-      <div class="work-grid">
-        {projects.map((project, i) => <ProjectCard project={project} index={i} />)}
-      </div>
-
-      <p class="work-note" data-reveal>
-        All projects shown are self-initiated concept work, not client commissions.
-      </p>
-    </div>
-  </section>
-
-  <!-- WHY -->
+  <!-- D · WHY CHOOSE US -->
   <section class="section">
     <div class="container">
-      <div class="why-grid">
-        <div class="why-sticky">
-          <span class="eyebrow" data-reveal>Why Harborly</span>
-          <h2 class="h2" data-reveal style="--d: 60ms">
-            Independent.<br />
-            Direct.<br />
-            <span class="serif">Personal.</span>
-          </h2>
-          <p class="muted" data-reveal style="--d: 120ms; margin-top: 1.25rem; max-width: 34ch;">
-            Harborly stays deliberately independent so the work stays direct, consistent and
-            genuinely accountable.
-          </p>
-          <div class="page-actions" data-reveal style="--d: 180ms">
-            <a class="link" href="/about/">
-              More about the studio
-              <Icon name="arrow" size={16} />
-            </a>
-          </div>
-        </div>
-
-        <div class="why-list">
-          {why.map((item, i) => (
-            <div class="why-item" data-reveal style={`--d: ${i * 60}ms`}>
-              <span class="n">{String(i + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>Why Harborly</span>
+        <h2 data-reveal style="--d: 60ms">
+          An independent studio, <span class="serif">working directly with you.</span>
+        </h2>
+        <p data-reveal style="--d: 120ms">
+          No layers, no hand-offs, no account managers between you and the work.
+        </p>
       </div>
-    </div>
-  </section>
 
-  <!-- PROCESS -->
-  <section class="section section--paper2">
-    <div class="container">
-      <SectionHead
-        eyebrow="How we work"
-        title={'A clear process, <span class="serif">without the theatre.</span>'}
-        text="Four stages, each with a clear outcome — so you can see where the project is and what happens next."
-      />
-
-      <div class="process-grid">
-        {process.map((step, i) => (
-          <div class="step" data-reveal style={`--d: ${i * 70}ms`}>
-            <span class="num">{step.step}</span>
-            <h3>{step.title}</h3>
-            <p>{step.body}</p>
+      <div class="why-grid">
+        {why.map((w, i) => (
+          <div class="why-item" data-reveal style={`--d: ${i * 60}ms`}>
+            <span class="why-ico" aria-hidden="true"><Icon name={w.icon} size={22} /></span>
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
+  <!-- E · PROCESS -->
+  <section class="section section--navy">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow" data-reveal>Process</span>
+        <h2 data-reveal style="--d: 60ms">
+          A clear path from <span class="serif">idea to launch.</span>
+        </h2>
+        <p data-reveal style="--d: 120ms">
+          Four stages, each with a clear outcome — so you always know where the project stands.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        {process.map((s, i) => (
+          <div class="step" data-reveal style={`--d: ${i * 70}ms`}>
+            <span class="step__num">{s.step}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- F · FINAL CTA -->
   <section class="cta section">
     <div class="container">
       <div class="cta-inner">
         <div>
-          <h2 data-reveal>Have a project in mind?</h2>
+          <h2 data-reveal>Have an idea worth bringing to life?</h2>
           <p data-reveal style="--d: 80ms">
-            Tell us what you are building, what is getting in the way, and what a good
-            outcome looks like. The form opens your email app with the message ready to send.
+            Let&rsquo;s turn your vision into a thoughtful digital experience.
           </p>
         </div>
         <div class="cta-actions" data-reveal style="--d: 140ms">
-          <a class="btn btn--light" href="/contact/">
-            Start a project
+          <a class="btn" href="/contact/">
+            Start a Project
             <Icon name="arrow" size={16} />
           </a>
-          <a class="btn btn--ghost" href="/services/">Explore services</a>
         </div>
       </div>
     </div>

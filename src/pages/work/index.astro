@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { projects } from '../../data/site.js';
+
+const domain = (p) => `${p.slug.replace(/-/g, '')}.com`;
+---
+<BaseLayout
+  title="Work"
+  description="Self-initiated website concepts by Harborly — hospitality, fashion, real estate and restaurant demos, each a real, working page."
+>
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumbs" data-reveal><a href="/">Home</a> / Work</div>
+      <span class="eyebrow" data-reveal>Selected work</span>
+      <h1 data-reveal style="--d: 60ms">
+        Concept projects, <span class="serif">built to show what&rsquo;s possible.</span>
+      </h1>
+      <p class="lede" data-reveal style="--d: 120ms">
+        Four self-initiated website concepts — each with its own identity, and each a real,
+        working demo you can open and explore.
+      </p>
+      <div class="page-actions" data-reveal style="--d: 180ms">
+        <a class="btn" href="/contact/">Start a Project <Icon name="arrow" size={16} /></a>
+        <a class="btn btn--ghost" href="/services/">See services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {projects.map((p, i) => (
+        <article class="wf" data-reveal>
+          <div class="wf__media">
+            <div class="browser">
+              <div class="browser__bar">
+                <div class="browser__dots"><i></i><i></i><i></i></div>
+                <span class="browser__url">{domain(p)}</span>
+              </div>
+              <div class="browser__view">
+                <img
+                  src={p.preview}
+                  alt={`${p.name} — ${p.industry} website concept`}
+                  width="1600"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="wf__copy">
+            <span class="wf__idx">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{p.name}</h2>
+            <span class="wf__industry">{p.industry} · {p.year}</span>
+            <p>{p.summary}</p>
+            <ul class="wf__tags">
+              {p.tags.map((t) => <li>{t}</li>)}
+            </ul>
+            <div class="wf__actions">
+              <a class="btn" href={`/work/${p.slug}/`}>
+                Open live demo
+                <Icon name="arrow-up-right" size={16} />
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <p class="work-note" data-reveal>
+        Every project here is a self-initiated concept, not a client commission. The demos are
+        fully built pages — open one to see how it works.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta section">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h2 data-reveal>Want work like this for your business?</h2>
+          <p data-reveal style="--d: 80ms">
+            Tell us about your project and we&rsquo;ll show you how we&rsquo;d approach it.
+          </p>
+        </div>
+        <div class="cta-actions" data-reveal style="--d: 140ms">
+          <a class="btn" href="/contact/">
+            Start a Project
+            <Icon name="arrow" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .wf {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .wf:nth-child(even) .wf__media {
+    order: 2;
+  }
+
+  .wf__copy .wf__idx {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent-ink);
+  }
+
+  .wf__copy h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+    letter-spacing: -0.035em;
+    margin-top: 0.5rem;
+  }
+
+  .wf__industry {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+
+  .wf__copy > p {
+    margin-top: 1rem;
+    color: var(--muted-2);
+    max-width: 46ch;
+  }
+
+  .wf__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.4rem;
+  }
+
+  .wf__tags li {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted-2);
+  }
+
+  .wf__actions {
+    margin-top: 1.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .wf,
+    .wf:nth-child(even) .wf__media {
+      grid-template-columns: 1fr;
+      order: 0;
+    }
+  }
+</style>
